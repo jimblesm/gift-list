@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimmy's Christmas wish list</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Jimmy's Christmas wish list, styled like an over-the-top late-90s homepage but built for family who aren't techy: big readable cards, a Buy it here button and an I'll get this button that marks a gift as taken. Sort by what's hot or price, filter by category and price, a photoreal snow globe that shakes out more ideas, and a stocking-stuffer skyscraper ad of items under $15. Also called a gift registry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Mountains+of+Christmas:wght@700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a 1998 Christmas homepage grandma can still use. All the blinking and sparkle lives in the frame;
+   the gift cards and buttons stay big, still and plain, and every size is in rem so phone and browser text settings scale it. */
+:root{
+  --red:#d10f2f; --green:#0b7a35; --gold:#ffd400; --ink:#1a1a1a; --navy:#0b2a6b; --paper:#fff;
+  --display:"Mountains of Christmas","Comic Sans MS",cursive; --body:Verdana,Tahoma,"Segoe UI",Arial,sans-serif;
+  --digit:"VT323",ui-monospace,monospace; --hand:"Caveat","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.0625rem/1.5 var(--body);overflow-x:hidden;background-color:#06210f}
+body::before{content:"";position:fixed;inset:-90px;z-index:-1;pointer-events:none;will-change:transform;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.8px),radial-gradient(var(--gold) 1.4px,transparent 2px),repeating-linear-gradient(45deg,rgba(224,16,47,.2) 0 14.14px,transparent 14.14px 28.28px);
+  background-size:40px 40px,80px 80px,auto;animation:bgdrift 14s linear infinite}
+@keyframes bgdrift{to{transform:translate3d(80px,80px,0)}}
+.skip{position:absolute;left:.5rem;top:-5rem;z-index:60;background:#ffe02a;color:#000;font-weight:700;padding:.6rem 1rem;border:3px solid #000;text-decoration:none}
+.skip:focus{top:.5rem}
+a{color:#0033cc}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:2px;box-shadow:0 0 0 6px rgba(0,0,0,.55)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lights{display:flex;justify-content:space-around;position:relative;z-index:2;padding:0 6px;height:30px;background:linear-gradient(#063 2px,transparent 2px) 0 6px/100% 8px no-repeat}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:flash 1s steps(1) infinite;box-shadow:0 0 12px 3px currentColor;background:currentColor}
+.lights i:nth-child(4n+1){color:#ff2a4d}.lights i:nth-child(4n+2){color:#2aff6a;animation-delay:.25s}.lights i:nth-child(4n+3){color:#2ab4ff;animation-delay:.5s}.lights i:nth-child(4n){color:#ffe02a;animation-delay:.75s}
+@keyframes flash{50%{opacity:.25;box-shadow:none}}
+.tinsel{position:relative;z-index:2;height:16px;margin-top:-6px;pointer-events:none;
+  background:radial-gradient(18px 11px at 50% 0,transparent 9px,#b88a00 9.5px,#fff3a0 11px,#e6b800 12.5px,transparent 13.5px) 0 0/36px 14px repeat-x;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.toprow{display:flex;justify-content:flex-end;gap:.5rem;margin:-.35rem 0 .7rem;flex-wrap:wrap}
+.btn.music{min-height:2.5rem;font-size:.9375rem;padding:.3em .7em}
+.btn.music[aria-pressed="true"]{background:var(--gold);border-style:inset}
+.toprow{align-items:center}
+.mnow{font:1.15rem/1.1 var(--digit);color:#7dffa0;background:#000;border:2px inset #666;padding:.3rem .55rem;letter-spacing:.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 6px rgba(125,255,160,.6)}
+.mnow.on{color:#ffe02a;text-shadow:0 0 6px rgba(255,224,42,.7);animation:blinkon 1s steps(2) infinite}
+@keyframes blinkon{50%{color:#fff3a0}}
+.midlink{color:#ffe02a;font-weight:700}
+@keyframes blink{50%{opacity:.15}}
+.page{position:relative;z-index:1;max-width:70rem;margin:0 auto;padding:0 min(.75rem,3vw) 3rem}
+.hero{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.6rem 0 .25rem}
+.hero h1{margin:0;font:700 min(4.9rem,13vw)/1 var(--display);text-align:center;text-wrap:balance;
+  background:linear-gradient(90deg,#ff2a4d,#ffe02a,#2aff6a,#2ab4ff,#d42aff,#ff2a4d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 10px rgba(255,255,255,.6));animation:rainbow 3s linear infinite,wobble 2.4s ease-in-out infinite}
+@keyframes rainbow{to{background-position:300% 0}}
+@keyframes wobble{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.04)}}
+.star{width:min(3.5rem,11vw);height:min(3.5rem,11vw);flex:none;animation:spin 2s linear infinite;filter:drop-shadow(0 0 8px var(--gold))}
+.star.r{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marq{margin:.4rem 0 .8rem;background:#000;border:3px ridge var(--gold);overflow:hidden;white-space:nowrap;font:min(1.75rem,7vw)/1.3 var(--digit)}
+.marq span{display:inline-block;padding-left:100%;animation:scroll 12s linear infinite,hue 1.5s linear infinite;color:#2aff6a}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.sleigh{position:fixed;top:18%;left:-260px;z-index:0;font-size:clamp(24px,6vw,40px);pointer-events:none;white-space:nowrap;animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(60vw,-40px) rotate(3deg)}70%,100%{transform:translate(calc(100vw + 300px),20px) rotate(-4deg)}}
+
+/* candy-stripe boxes */
+.box{background:var(--paper);position:relative;padding:5px;background-clip:padding-box;border:5px solid transparent;
+  border-image:repeating-linear-gradient(45deg,var(--red) 0 10px,#fff 10px 20px,var(--green) 20px 30px,#fff 30px 40px) 8}
+.box::before{content:"";position:absolute;inset:-5px;z-index:-1;background:repeating-linear-gradient(45deg,var(--red) 0 10px,#fff 10px 20px,var(--green) 20px 30px,#fff 30px 40px);background-size:57px 57px;animation:candy 1.2s linear infinite}
+@keyframes candy{to{background-position:57px 0}}
+.box::after{content:"";position:absolute;left:-10px;right:-10px;top:-13px;height:17px;z-index:3;pointer-events:none;
+  background:radial-gradient(10px 8px at 10px 10px,#fff 97%,transparent) 0 0/27px 17px repeat-x,
+    radial-gradient(7px 6px at 7px 10px,#fff 97%,transparent) 14px 1px/37px 17px repeat-x,
+    linear-gradient(#fff,#fff) 0 10px/100% 7px no-repeat;
+  filter:drop-shadow(0 2px 0 #bcd8f2) drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+.bh{background:linear-gradient(90deg,var(--red),#ff5a00,var(--red));background-size:200% 100%;animation:rainbow 2s linear infinite;color:#fff;font:700 1.45rem/1.2 var(--display);padding:.15rem .6rem;text-shadow:1px 1px 0 #000;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0}
+.bh.green{background-image:linear-gradient(90deg,var(--green),#16c35a,var(--green))}
+.bh.gold{background-image:linear-gradient(90deg,#9a6b00,#ffd400,#9a6b00);color:#4a0c0c;text-shadow:1px 1px 0 rgba(255,255,255,.6)}
+.bb{padding:min(.8rem,3vw)}
+.newb{background:var(--gold);color:var(--red);font:700 .875rem/1.4 var(--body);padding:0 .4rem;border:2px solid var(--red);animation:bounce .6s ease-in-out infinite alternate;text-shadow:none}
+@keyframes bounce{to{transform:translateY(-4px) rotate(8deg)}}
+
+/* intro: two buttons, two lines */
+.intro .bb{font-size:1.1875rem;line-height:1.55}
+.intro p{margin:0 0 .35rem}
+.intro ul{margin:.2rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.k{display:inline-block;padding:.1em .5em;border:2px solid currentColor;border-radius:.3em;font-weight:700;white-space:nowrap;font-size:1rem}
+.k.buy{color:var(--navy);background:#e6eeff}
+.k.get{color:#fff;background:var(--green);border-color:#04461d}
+
+/* layout: phone order puts the list first; desktop puts the skyscraper in a sticky side column */
+.cols{display:flex;flex-direction:column;gap:.9rem}
+.stack{display:contents}
+#giftsBox{order:1}#sbox{order:2}#gbox{order:3}#treeBox{order:4}#statsBox{order:5}#addBtn{order:6}
+@media (min-width:58em){
+  .cols{display:grid;grid-template-columns:17.5rem minmax(0,1fr);align-items:stretch}
+  .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+  .main{align-self:start}
+  #treeBox{order:1}#statsBox{order:2}#addBtn{order:3}#sbox{order:4;position:sticky;top:.5rem}
+  #gbox{order:1}#giftsBox{order:2}
+}
+
+/* side boxes */
+.prof{text-align:center}
+.av{width:8rem;height:9rem;display:block;margin:0 auto}
+.av .orn{animation:flash 1s steps(1) infinite}
+.av .orn:nth-of-type(2n){animation-delay:.5s}
+.av .top{transform-origin:55px 14px;animation:spin 3s linear infinite}
+.counter{display:flex;gap:3px;justify-content:center;margin-top:.25rem}
+.counter b{background:#000;color:#3f3;font:400 2rem/1 var(--digit);padding:.1rem .45rem;border:2px inset #555;text-shadow:0 0 6px #3f3}
+.clab{font:700 1.25rem var(--display);color:var(--red)}
+.clocklab{font-size:.75rem;color:#7a1020;letter-spacing:.5px;margin-top:.15rem}
+.clock{display:inline-block;margin-top:.35rem;background:#000;color:#ff3b3b;font:1.35rem/1 var(--digit);padding:.15rem .5rem;border:2px inset #555;text-shadow:0 0 6px #f33;letter-spacing:1px}
+.meter{position:relative;height:1.7rem;border:3px inset #999;background:#1c1c1c;overflow:hidden;margin-top:.7rem}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(45deg,#e0102f 0 10px,#fff 10px 20px);background-size:57px 57px;animation:candy 1.2s linear infinite;transition:width .9s ease-out}
+.meter b{position:absolute;inset:0;display:grid;place-items:center;font:700 .9375rem/1 var(--body);color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.mtxt{margin:.35rem 0 0;text-align:center;font-size:.9375rem;color:#333}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;text-align:center}
+.stats div{background:#000;border:2px inset #555;padding:.35rem .2rem}
+.stats b{display:block;font:2.25rem/1 var(--digit);color:#ffe02a;text-shadow:0 0 6px #ffe02a;font-variant-numeric:tabular-nums}
+.stats span{font-size:.9375rem;color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:2.9rem;padding:.45em .8em;border:3px outset #ddd;background:#ececec;color:#000;
+  font:700 1.0625rem/1.25 var(--body);cursor:pointer;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.btn:active{border-style:inset}
+.btn:disabled{opacity:.7;cursor:default}
+.btn.buybtn{flex-direction:column;gap:0;background:linear-gradient(#fff,#e1eaff);border-color:#c9d8f5 #4a68a8 #4a68a8 #c9d8f5;color:var(--navy)}
+.dom{font-weight:400;font-size:.8125rem;color:#334;overflow-wrap:anywhere}
+.btn.getbtn{background:linear-gradient(#36d873,#0b7a35);border-color:#9af3bb #04461d #04461d #9af3bb;color:#fff;text-shadow:1px 1px 0 #033a12}
+.btn.big{width:100%;font:700 1.6rem var(--display);padding:.4rem;text-shadow:2px 2px 0 #000;background:linear-gradient(#ff5a6e,var(--red));color:#fff;border-color:#ff9aa6 #7a0a18 #7a0a18 #ff9aa6}
+.linkbtn{background:none;border:0;padding:.3em .2em;color:#0033cc;text-decoration:underline;cursor:pointer;font:inherit;min-height:2.75rem;text-align:left}
+
+/* filters */
+.filters{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem;padding:min(.75rem,3vw);background:#fff9d9;border:2px dashed #d9b400}
+.frow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.flabel{font-weight:700;margin-right:.2rem;min-width:5.5rem}
+.chip{min-height:2.75rem;padding:.35em .75em;border:3px outset #ddd;background:#efefef;font:700 1rem/1.2 var(--body);cursor:pointer;color:#000}
+.chip[aria-pressed="true"]{border-style:inset;background:var(--gold)}
+.sel{min-height:2.75rem;padding:.3em .5em;border:2px inset #ccc;background:#fff;font:700 1rem var(--body);max-width:100%}
+.showing{margin:0;font-size:1rem;color:#333}
+.fsel{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem .6rem;align-items:center}
+@media (min-width:24em){.fsel{grid-template-columns:auto minmax(0,1fr);row-gap:.5rem}}
+.fsel .sel{width:100%}
+.fchips{display:none}
+@media (min-width:48em){.fchips{display:flex}.fsel .onlysmall{display:none}}
+
+/* gift cards: still, big and plain */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:1rem}
+.card{border:3px ridge var(--gold);background:#fff;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 0 18px 4px var(--gold)}}
+.ph{display:block;aspect-ratio:1;background:#fff;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;display:block;background:radial-gradient(circle,#fff 60%,#f4f4f4)}
+.ph.none{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ffd6dd 0 10px,#fff 10px 20px);font-size:3rem}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:shine 3.5s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem}
+.badge{font:700 .8125rem/1.35 var(--body);padding:.12em .5em;border-radius:.3em;background:#fff3b0;color:#4d3500;border:1px solid #e0c74a}
+.badge.hot{background:#ff5a00;color:#fff;border-color:#b33f00;animation:flame 1.4s ease-in-out infinite}
+@keyframes flame{50%{filter:brightness(1.2) saturate(1.25);transform:scale(1.04)}}
+.skel .ph{background:repeating-linear-gradient(45deg,#ffe3e8 0 12px,#fff 12px 24px);background-size:34px 34px;animation:candy 1.2s linear infinite}
+.sk{height:1rem;background:#eee;margin:.35rem 0;border-radius:.2rem}.sk.w80{width:80%}.sk.w40{width:40%;height:1.6rem}
+.skel .acts{min-height:2.5rem}
+.cinfo{padding:.55rem min(.7rem,3vw) 0;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.cinfo h3{margin:0;font:700 1.125rem/1.3 var(--body);color:var(--navy);overflow-wrap:break-word;hyphens:auto}
+.price{font:2rem/1 var(--digit);color:var(--green);font-variant-numeric:tabular-nums}
+.price.any{font:700 1.0625rem/1.25 var(--body)}
+.notes{margin:0;font-size:.9375rem;color:#333;overflow-wrap:break-word}
+.acts{margin-top:auto;display:flex;flex-direction:column;gap:.5rem;padding:.6rem min(.7rem,3vw) .8rem}
+.card>.tools{padding:0 min(.7rem,3vw) .5rem}
+@media (max-width:33.99em) and (min-width:20em){
+  .card{display:grid;grid-template-columns:min(38%,9rem) minmax(0,1fr);align-items:start}
+  .card>.ph{margin:.55rem 0 0 .55rem;border:1px solid #eee}
+  .card>.cinfo{grid-column:2}
+  .card>.acts,.card>.tools{grid-column:1/-1}
+}
+.card.taken{background:#f3f3f3}
+.card.taken .ph img{filter:grayscale(.85);opacity:.7}
+.card.taken .ph::after{display:none}
+.takenmsg{margin:0;padding:.45em .6em;background:#dff5e3;border:2px dashed var(--green);color:#0a4f22;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:0 .7rem}
+.takenwrap{margin-top:1.1rem}
+.takenwrap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.45em .8em;border:3px outset #ddd;background:#ececec;font-weight:700}
+.takenwrap>summary::-webkit-details-marker{display:none}
+.takenwrap>summary::before{content:"\25B8";display:inline-block;transition:transform .2s}
+.takenwrap[open]>summary::before{transform:rotate(90deg)}
+.takenwrap .grid{margin-top:.8rem}
+.picks{background:#eaffea;border:4px double var(--green);padding:.6rem min(.8rem,3vw);margin-bottom:1rem}
+.picks h3{margin:0 0 .3rem;font:700 1.35rem/1.2 var(--display);color:var(--green)}
+.picks ul{list-style:none;margin:0;padding:0}
+.picks li{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.45rem 0;border-top:1px dashed #8c8}
+.picks li:first-child{border-top:0}
+.picks .pn{font-weight:700;flex:1 1 12rem;color:var(--navy);overflow-wrap:break-word}
+.picks .btn{min-height:2.6rem;font-size:.9375rem}
+.btn.unbtn{background:linear-gradient(#fff,#f1e7d6);border-color:#f4ecdf #8a7350 #8a7350 #f4ecdf;color:#5a3a12;font-size:.9375rem;min-height:2.6rem}
+.acts .unbtn{align-self:flex-start}
+.gside .unbtn{align-self:center}
+.smsg .unbtn{margin-top:.4rem}
+.toasts{position:fixed;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:flex;flex-direction:column;gap:.5rem;width:min(30rem,calc(100% - 1.5rem));pointer-events:none}
+.totop{position:fixed;right:max(.6rem,env(safe-area-inset-right));bottom:max(.6rem,env(safe-area-inset-bottom));z-index:20;background:#ffe02a;color:#000;border:3px outset #fff7a8;font:700 min(1rem,4.6vw)/1 var(--body);padding:.75em .8em;text-decoration:none;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.totop:active{border-style:inset}
+.toasts:not(:empty)+.totop{visibility:hidden}
+.toasts.top{bottom:auto;top:max(.75rem,env(safe-area-inset-top))}
+.toast{pointer-events:auto;position:relative;background:#ffffe1;border:2px solid #000;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:.6rem 2.6em .65rem .75rem;font-size:min(1.0625rem,5.8vw);line-height:1.35;max-height:48vh;overflow:auto;animation:pop .25s ease-out;overflow-wrap:break-word}
+.toast .tacts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.toast .tacts .btn{min-height:2.5em;font-size:inherit;padding:.3em .8em}
+.toast .x{position:absolute;top:.3rem;right:.3rem;width:2.1em;height:2.1em;min-width:0;min-height:0;padding:0;font-size:inherit;line-height:1}
+.empty{border:3px dashed var(--red);padding:1.4rem .75rem;text-align:center;font:700 1.5rem/1.3 var(--display);color:var(--red)}
+.msg{border:2px solid var(--gold);background:#fff8d0;padding:.5rem .7rem;margin-bottom:.6rem;color:#5a1010}
+.spark{position:fixed;pointer-events:none;z-index:40;font-size:16px;animation:sparkle .8s ease-out forwards}
+@keyframes sparkle{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg);opacity:0}}
+
+/* snow globe */
+.gwrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center;padding:.9rem .4rem .6rem}
+.print{background:#fbfaf3;padding:10px 10px 0;width:min(22rem,100%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 1px #e6e1d3;transform:rotate(-1.4deg);position:relative}
+.print::after{content:"";position:absolute;left:36%;top:-12px;width:92px;height:26px;background:rgba(236,226,190,.75);transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.gbtn{display:block;position:relative;width:100%;padding:0;border:0;margin:0;background:#120a06;cursor:pointer;line-height:0;touch-action:manipulation}
+#gcv{display:block;width:100%;aspect-ratio:9/10;height:auto}
+.stamp{position:absolute;right:10px;bottom:9px;font:400 1.45rem/1 var(--digit);color:#ff8a2a;text-shadow:0 0 5px rgba(255,90,0,.9),0 0 1px #ffd2a8;letter-spacing:1px;pointer-events:none}
+.ghint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(224,16,47,.92);color:#fff;border:2px solid var(--gold);font:700 min(1rem,4.2vw)/1.3 var(--body);padding:.1rem .7rem;white-space:nowrap;pointer-events:none;animation:bounce .6s ease-in-out infinite alternate}
+.cap{font:700 1.65rem/1.1 var(--hand);color:#1f2433;text-align:center;padding:.55rem .4rem .75rem;min-height:3.3em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow-wrap:anywhere}
+.cap .gp{color:#b3121d;font-size:1.8rem}
+.gside{flex:1 1 11rem;min-width:0;max-width:19rem;display:flex;flex-direction:column;gap:.55rem;text-align:center}
+.gnote{margin:0;font-size:1rem;color:#333;min-height:1.4em}
+.gmsg{margin:0;font-size:1rem;color:var(--green);font-weight:700;min-height:1.2em}
+.gleft{font:1.75rem/1 var(--digit);color:var(--red)}
+.nogl #gcv{display:none}
+.gfimg{display:block;width:100%;aspect-ratio:9/10;object-fit:contain;padding:12%;background:radial-gradient(circle at 50% 44%,#fff 0 46%,#cfe3f3 47% 62%,#3a2010 63%)}
+.wob .print{animation:wob .35s ease-in-out 2}
+@keyframes wob{25%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+@media (max-width:37.5em){.gside{flex-basis:100%;max-width:none}}
+
+/* stocking stuffer skyscraper */
+.sky{background:#120a06;padding:0}
+.sky .sbody{background:#120a06}
+.skyhead{text-align:center;padding:.55rem .4rem .35rem;background:#000;color:#fff;border-bottom:3px ridge var(--gold)}
+.skyhead .big{display:block;font:700 1.9rem/1.05 var(--display);color:#ffe02a;text-shadow:2px 2px 0 #c00,0 0 10px #ff0}
+.skyhead .burst{display:inline-block;background:var(--red);color:#fff;font:700 1.0625rem/1 var(--body);padding:.35em .6em;transform:rotate(-4deg);border:2px dashed #fff;margin-top:.35rem;animation:blink 1.1s steps(1) infinite}
+.sbody{display:flex;flex-direction:column;gap:.7rem;padding:min(.7rem,3vw)}
+.sphoto{position:relative;aspect-ratio:3/5;height:min(27rem,54vh);max-width:100%;margin:0 auto;background:#1a0d06;box-shadow:0 0 0 3px #fbfaf3,0 0 0 5px #000;cursor:pointer}
+#scv{display:block;width:100%;height:100%}
+.sinfo{display:flex;flex-direction:column;gap:.5rem;color:#fff;min-width:0}
+.sname{font:700 1.125rem/1.3 var(--body);color:#fff;margin:0;overflow-wrap:anywhere}
+.sprice{font:2.1rem/1 var(--digit);color:#7dffa0}
+.snote{margin:0;font-size:.9375rem;color:#e6e6e6}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.snav .btn{min-width:3.2rem;font-size:1.3rem}
+.spos{color:#fff;font-weight:700}
+.smsg{color:#7dffa0;font-weight:700;margin:0;min-height:1.2em}
+.sbar{height:.45rem;background:#3a2a20;border:1px solid #000;overflow:hidden}
+.sbar i{display:block;height:100%;transform-origin:left center;transform:scaleX(0);background:repeating-linear-gradient(45deg,#ffe02a 0 6px,#e0102f 6px 12px)}
+.sbar.paused i{filter:grayscale(1);opacity:.55}
+.nogl #scv{display:none}
+.sfimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18% 10%;background:radial-gradient(circle at 50% 40%,#5a2c14,#1a0d06)}
+@media (max-width:57.99em) and (min-width:30em){
+  .sbody{flex-direction:row;align-items:flex-start}
+  .sphoto{height:auto;width:46%;flex:none;margin:0}
+  .sinfo{flex:1}
+}
+
+/* dialogs */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:.75rem;z-index:30;overflow:auto}
+#cov{z-index:35}
+.modal{background:#d4d0c8;border:3px outset #fff;width:min(32rem,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;animation:pop .25s ease-out}
+.modal.wide{width:min(50rem,100%)}
+@keyframes pop{from{transform:scale(.4) rotate(-10deg);opacity:0}}
+.tbar{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:700;padding:.3rem .5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;position:sticky;top:0;z-index:1}
+.tbar h2{margin:0;font-size:1.0625rem}
+.x{border:2px outset #fff;background:#d4d0c8;color:#000;min-width:2.75rem;min-height:2.5rem;line-height:1;padding:0;cursor:pointer;font-weight:700;font-size:1.3rem}
+.mb{padding:min(.9rem,3.5vw);display:flex;flex-direction:column;gap:.75rem}
+.f{display:flex;flex-direction:column;gap:.25rem;font-size:1rem;font-weight:700}
+.f input,.f textarea,.f select{border:2px inset #fff;background:#fff;padding:.5rem;font:400 1.0625rem var(--body);width:100%;min-height:2.75rem}
+.hint{font-weight:400;font-size:.9375rem;color:#333}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}
+.pick{display:flex;gap:.6rem;align-items:center;min-width:0;flex-wrap:wrap}
+.pick input{min-width:0;font-size:.9375rem}
+.thumb{width:4rem;height:4rem;object-fit:cover;border:1px solid #888;flex:none}
+.err{color:#a00;min-height:1.2em;margin:0;font-weight:700}
+.macts{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.macts .btn{flex:1 1 9rem}
+.small{margin:0;font-size:.9375rem;color:#333}
+.crow{display:flex;gap:.8rem;align-items:center}
+.crow img{width:5.5rem;height:5.5rem;object-fit:contain;background:#fff;border:1px solid #999;flex:none}
+.crow b{font-size:1.125rem}
+.blead{margin:0;font-size:1.0625rem}
+.bgrid,.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.75rem}
+.bcard,.scard{background:#fff;border:3px ridge var(--gold);padding:.6rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.bcard img,.simg img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.simg{border:1px solid #ddd;padding:.4rem;background:#fff}
+.bcard h3,.scard h3{margin:0;font:700 1.0625rem/1.3 var(--body);color:var(--navy);overflow-wrap:anywhere}
+.bcard .btn,.scard .btn{margin-top:auto}
+.bcard .btn+.btn,.scard .btn+.btn{margin-top:0}
+.bcard.got,.scard.got{background:#e7f8e7}
+@media (max-width:30em){.bcard,.scard{display:grid;grid-template-columns:5.5rem 1fr;column-gap:.7rem;row-gap:.25rem;align-items:start}.bcard>img,.scard>.simg{grid-row:1/span 4;width:5.5rem}.bcard>.btn,.scard>.btn,.scard>.takenmsg{grid-column:1/-1}}
+.owneronly{display:none}
+body.owner .owneronly{display:revert}
+.foot{text-align:center;margin-top:2rem;color:#e6f3ea;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.foot .linkbtn{color:#cfe8d6;font-size:.9375rem;text-align:center}
+.construct{width:100%;padding:.45rem .5rem;font:700 1rem/1.3 var(--body);color:#000;background:repeating-linear-gradient(-45deg,#ffd400 0 16px,#111 16px 32px);text-shadow:none}
+.construct span{background:#ffd400;padding:.1rem .5rem;border:2px solid #000;display:inline-block}
+.hits{font-size:1rem}
+.odo{display:inline-flex;gap:2px;vertical-align:middle;margin-left:.3rem}
+.odo b{background:linear-gradient(#333,#000 50%,#222 50%,#000);color:#fff;font:1.35rem/1 var(--digit);padding:.1rem .3rem;border:1px solid #666}
+.b88s{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.b88{width:88px;height:31px;display:grid;place-items:center;font:700 10px/1.05 Verdana,sans-serif;text-align:center;border:2px outset #ccc;color:#fff;letter-spacing:.2px}
+.b88.ns{background:linear-gradient(#0a2a6b,#1f63c9);color:#fff}.b88.y2k{background:#000;color:#3f3;font-family:var(--digit);font-size:13px}
+.b88.np{background:#fff;color:#000}.b88.sa{background:linear-gradient(#c8102e,#7a0a18)}.b88.xm{background:linear-gradient(#0b7a35,#063);color:#ffe02a}
+.ring{margin:0;font:700 1rem var(--hand);font-size:1.35rem;color:#ffe02a}
+.best{margin:0;font-size:.8125rem;color:#b8d4c0;font-style:italic}
+</style>
+</head>
+<body>
+<a class="skip" href="#giftsBox">Skip to Jimmy's list</a><span id="top"></span>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="tinsel" aria-hidden="true"></div>
+<div class="sleigh" aria-hidden="true">🛷🦌🦌🦌</div>
+
+<div class="page">
+  <header class="hero">
+    <svg class="star" viewBox="0 0 50 50" aria-hidden="true"><polygon points="25,2 31,18 48,18 34,29 39,46 25,36 11,46 16,29 2,18 19,18" fill="#ffd400" stroke="#b88a00" stroke-width="2"/></svg>
+    <h1>Jimmy's Wish List</h1>
+    <svg class="star r" viewBox="0 0 50 50" aria-hidden="true"><polygon points="25,2 31,18 48,18 34,29 39,46 25,36 11,46 16,29 2,18 19,18" fill="#ffd400" stroke="#b88a00" stroke-width="2"/></svg>
+  </header>
+  <div class="marq" aria-hidden="true"><span id="ticker">*~*~* MERRY XMAS!!! *~*~* NO PEEKING, JIMMY!!! *~*~*</span></div>
+  <div class="toprow"><span class="mnow" id="mnow" aria-hidden="true">♫ carol_of_the_bells.mid</span><button class="btn music" id="musicBtn" type="button" aria-pressed="false">🎵 Play the music</button></div>
+
+  <section class="box intro" aria-label="How this page works">
+    <div class="bb">
+      <p><b>Hi!</b> Here's what Jimmy would love for Christmas. 🎄</p>
+      <ul>
+        <li><span class="k buy">🛒 Buy it here</span> opens the store so you can buy it.</li>
+        <li><span class="k get">🎁 I'll get this</span> marks it as taken so nobody else buys the same thing.</li>
+        <li>Gifts someone already picked move down to <b>Already taken</b>. Picked one by mistake? Tap <b>↩ Unclaim</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div class="stack side">
+      <section class="box" id="treeBox" aria-label="Countdown">
+        <div class="bb prof">
+          <svg class="av" viewBox="0 0 110 130" aria-hidden="true">
+            <rect x="48" y="104" width="14" height="18" fill="#7a4a1e"/>
+            <polygon points="55,14 20,60 38,60 12,96 98,96 72,60 90,60" fill="#0b8a3a"/>
+            <circle class="orn" cx="40" cy="70" r="5" fill="#ff2a4d"/><circle class="orn" cx="68" cy="78" r="5" fill="#ffe02a"/><circle class="orn" cx="55" cy="48" r="5" fill="#2ab4ff"/><circle class="orn" cx="30" cy="88" r="5" fill="#ffe02a"/><circle class="orn" cx="80" cy="90" r="5" fill="#ff2a4d"/><circle class="orn" cx="56" cy="88" r="5" fill="#d42aff"/>
+            <polygon class="top" points="55,2 59,11 68,11 61,17 63,26 55,21 47,26 49,17 42,11 51,11" fill="#ffd400"/>
+          </svg>
+          <div class="clab">days till Christmas</div>
+          <div class="counter" id="counter"></div>
+          <div class="clock" id="clock" aria-hidden="true">--:--:--</div>
+          <div class="clocklab" id="clockLab" aria-hidden="true">hours &middot; minutes &middot; seconds</div>
+        </div>
+      </section>
+
+      <section class="box" id="statsBox" aria-label="How the list is going">
+        <div class="bh green">The list so far</div>
+        <div class="bb">
+          <div class="stats" aria-live="polite">
+            <div><b id="sNeed">0</b><span>still needed</span></div>
+            <div><b id="sTaken">0</b><span>already taken</span></div>
+          </div>
+          <div class="meter" id="meter" role="img" aria-label="No gifts taken yet"><i id="meterFill"></i><b id="meterPct">Gift-o-meter</b></div>
+          <p class="mtxt" id="meterTxt"></p>
+        </div>
+      </section>
+
+      <button class="btn big" id="addBtn" type="button" hidden>+ Add a gift</button>
+
+      <section class="box sky" id="sbox" aria-labelledby="sTitleH">
+        <div class="skyhead">
+          <h2 class="vh" id="sTitleH">Stocking stuffers under $15</h2>
+          <span class="big" aria-hidden="true">🧦 Stocking Stuffers</span>
+          <span class="burst" aria-hidden="true">ALL UNDER $15!!</span>
+        </div>
+        <div class="sbody">
+          <div class="sphoto" title="Show the next one">
+            <canvas id="scv" width="240" height="400" role="img" aria-label="Photo of the stocking stuffer peeking out of a Christmas stocking"></canvas>
+            <span class="stamp" aria-hidden="true">'98 12 24</span>
+          </div>
+          <div class="sinfo">
+            <div class="sbar" id="sbar" aria-hidden="true" title="Next one coming up"><i id="sbarFill"></i></div>
+            <div aria-live="polite">
+              <p class="sname" id="sname">Loading...</p>
+              <div class="sprice" id="sprice"></div>
+            </div>
+            <p class="snote" id="snote"></p>
+            <a class="btn buybtn" id="sbuy" href="#" target="_blank" rel="noopener noreferrer" hidden>🛒 Buy it here <span class="dom"></span></a>
+            <button class="btn getbtn" id="sget" type="button" hidden>🎁 I'll get this</button>
+            <p class="smsg" id="smsg" role="status"></p>
+            <div class="snav">
+              <button class="btn" id="sprev" type="button" aria-label="Previous stocking stuffer">◀</button>
+              <span class="spos" id="spos"></span>
+              <button class="btn" id="snext" type="button" aria-label="Next stocking stuffer">▶</button>
+            </div>
+            <button class="btn" id="sall" type="button">See them all ›</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack main">
+      <section class="box" id="gbox" aria-labelledby="gTitle">
+        <h2 class="bh gold"><span id="gTitle">Need more ideas? Shake the snow globe!</span> <span class="newb" aria-hidden="true">NEW!</span></h2>
+        <div class="bb gwrap">
+          <div class="print">
+            <button class="gbtn" id="gshake" type="button" aria-label="Shake the snow globe for a new gift idea">
+              <canvas id="gcv" width="324" height="360"></canvas>
+              <span class="stamp" aria-hidden="true">'98 12 24</span>
+              <span class="ghint" id="ghint" aria-hidden="true">tap to shake!</span>
+            </button>
+            <div class="cap" aria-live="polite"><span id="gname">Loading ideas...</span><span class="gp" id="gprice"></span></div>
+          </div>
+          <div class="gside">
+            <p class="gnote" id="gnote"></p>
+            <a class="btn buybtn" id="gview" href="#" target="_blank" rel="noopener noreferrer" hidden>🛒 Buy it here</a>
+            <button class="btn getbtn" id="gadd" type="button" disabled>🎁 I'll get this</button>
+            <button class="btn unbtn" id="gun" type="button" hidden>↩ Unclaim</button>
+            <p class="gmsg" id="gmsg" role="status"></p>
+            <div><b class="gleft" id="gcount">0</b> ideas in the globe</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box" id="giftsBox" aria-labelledby="listTitle">
+        <h2 class="bh" id="listTitle"><span>Jimmy's list (<span id="count">...</span> still needed)</span> <span class="newb" aria-hidden="true">NEW!</span></h2>
+        <div class="bb">
+          <div class="picks" id="picks" hidden>
+            <h3>🎁 You're getting</h3>
+            <ul id="picksList"></ul>
+            <p class="small">Changed your mind? Tap <b>↩ Unclaim</b>.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Sort and filter the list">
+            <div class="fsel">
+              <label class="flabel" for="sortSel">Sort by</label>
+              <select id="sortSel" class="sel">
+                <option value="hot">🔥 What's hot</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="new">Newest first</option>
+              </select>
+              <label class="flabel onlysmall" for="catSel">Category</label><select id="catSel" class="sel onlysmall"></select>
+              <label class="flabel onlysmall" for="priceSel">Price</label><select id="priceSel" class="sel onlysmall"></select>
+            </div>
+            <div class="frow fchips" role="group" aria-labelledby="catL"><span class="flabel" id="catL">Category</span><span class="frow" id="catChips"></span></div>
+            <div class="frow fchips" role="group" aria-labelledby="priceL"><span class="flabel" id="priceL">Price</span><span class="frow" id="priceChips"></span></div>
+            <div class="frow"><p class="showing" id="showing" aria-live="polite"></p><button class="linkbtn" id="clearF" type="button" hidden>Show everything</button></div>
+          </div>
+          <div id="notice"></div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>Loading...</div>
+          <details class="takenwrap" id="takenBox" hidden>
+            <summary>Already taken (<span id="tCount">0</span>)</summary>
+            <div class="grid" id="tgrid"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="construct" aria-hidden="true"><span>🚧 Santa's elves are still working on this page 🚧</span></div>
+    <div class="hits">You are visitor number <span class="odo" id="hits" role="img" aria-label="visitor counter"></span></div>
+    <div class="b88s" aria-hidden="true"><span class="b88 ns">Netscape<br>NOW!</span><span class="b88 y2k">Y2K READY</span><span class="b88 np">Made with<br>Notepad</span><span class="b88 sa">🎅 Santa<br>Approved</span><span class="b88 xm">Xmas 98<br>Webring</span></div>
+    <p class="ring" aria-hidden="true">&laquo; prev &middot; ❄ North Pole Webring ❄ &middot; next &raquo;</p>
+    <p class="best" aria-hidden="true">Best viewed in Netscape Navigator 4.0 at 800 x 600</p>
+    <a class="midlink" href="/carol_of_the_bells.mid" download>🎹 Download carol_of_the_bells.mid (7 KB)</a>
+    <button class="linkbtn" id="ownerBtn" type="button">🔒 Jimmy's edit mode</button>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div><a class="totop" id="totop" href="#top" hidden>⬆ Back to top</a>
+
+<!-- I'll get this -->
+<div class="ov" id="cov" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="tbar"><h2 id="cTitle">🎁 You're getting this one!</h2><button type="button" class="x" id="cx" aria-label="Close">×</button></div>
+    <div class="mb">
+      <div class="crow"><img id="cImg" alt=""><div><b id="cName"></b><div class="price" id="cPrice"></div></div></div>
+      <label class="f" for="cMe">Your name <span class="hint">so the family knows it's taken</span>
+        <input id="cMe" maxlength="40" autocomplete="name">
+      </label>
+      <p class="err" id="cErr" role="alert"></p>
+      <div class="macts"><button type="button" class="btn" id="cNo">Cancel</button><button type="button" class="btn getbtn" id="cYes">Yes, mark it taken</button></div>
+      <p class="small">Remember to buy it too: tap <b>🛒 Buy it here</b>. Changed your mind later? Tap <b>↩ Unclaim</b> on this same phone or computer.</p>
+    </div>
+  </div>
+</div>
+
+<!-- bundle: 3 extras after someone picks a gift -->
+<div class="ov" id="bov" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+    <div class="tbar"><h2 id="bTitle">&#127873; Thank you! Want to add a little extra?</h2><button type="button" class="x" id="bx" aria-label="Close">×</button></div>
+    <div class="mb">
+      <p class="blead">These go great with <b id="bGift"></b>. Totally optional:</p>
+      <div class="bgrid" id="bgrid"></div>
+      <label class="f" for="bMe">Your name <span class="hint">so the family knows it's taken</span>
+        <input id="bMe" maxlength="40" autocomplete="name">
+      </label>
+      <p class="err" id="bErr" role="alert"></p>
+      <div class="macts"><button type="button" class="btn" id="bDone">No thanks, I'm done</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- all stocking stuffers -->
+<div class="ov" id="sov" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <div class="tbar"><h2 id="sTitle">🧦 All the stocking stuffers (under $15)</h2><button type="button" class="x" id="sx" aria-label="Close">×</button></div>
+    <div class="mb">
+      <div class="sgrid" id="sgrid"></div>
+      <div class="macts"><button type="button" class="btn" id="sdone">Done</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Jimmy's add / edit form -->
+<div class="ov" id="ov" hidden>
+  <form class="modal" id="form" autocomplete="off">
+    <div class="tbar"><h2 id="mTitle">Add a gift</h2><button type="button" class="x" id="xBtn" aria-label="Close">×</button></div>
+    <div class="mb">
+      <label class="f" for="fName">Gift<input id="fName" required maxlength="120" placeholder="Lagavulin 16"></label>
+      <div class="two">
+        <label class="f" for="fPrice">Price ($)<input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="45"></label>
+        <label class="f" for="fCat">Category<select id="fCat"><option value="">None</option></select></label>
+      </div>
+      <label class="f" for="fLink">Buy link<input id="fLink" type="text" inputmode="url" maxlength="800" placeholder="https://..."></label>
+      <div class="f">Photo
+        <div class="pick"><img class="thumb" id="thumb" alt="" hidden><input id="fPhoto" type="file" accept="image/*" aria-label="Photo of the item"></div>
+      </div>
+      <label class="f" for="fNotes">Notes<textarea id="fNotes" rows="2" maxlength="400" placeholder="Size, color..."></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="macts"><button type="button" class="btn" id="cancel">Cancel</button><button type="submit" class="btn getbtn" id="save">Save</button></div>
+    </div>
+  </form>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const API="/api/gifts";
+const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let gifts=new Map(), editing=null, photoData=undefined, loaded=false;
+const CATS=[["Cars & F1","🏎️"],["Watches & Style","⌚"],["Tech & Tools","🔧"],["Food & Drink","🍜"],["Fitness & Outdoors","🏋️"]];
+const CAT_ICON=Object.fromEntries(CATS);
+const PRICES=[["any","Any price"],["u25","Under $25"],["25-75","$25 to $75"],["75-200","$75 to $200"],["200","$200 and up"]];
+const F={cat:"all",price:"any",sort:"hot"};
+try{Object.assign(F,JSON.parse(sessionStorage.getItem("giftF")||"{}"))}catch(e){}
+function saveF(){try{sessionStorage.setItem("giftF",JSON.stringify(F))}catch(e){}}
+
+async function api(method,id,body){
+  const r=await fetch(API+(id?"?id="+encodeURIComponent(id):""),{method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+  let j=null; try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.error)||("HTTP "+r.status)); e.code=j&&j.code; e.status=r.status; throw e}
+  return j;
+}
+async function refresh(){
+  try{
+    const j=await api("GET");
+    const m=new Map(); (j.gifts||[]).forEach(g=>m.set(g.id,g));
+    gifts=m; loaded=true; notice(""); render();
+  }catch(e){ if(!loaded){ notice("Couldn't load the list: "+e.message+". Try reloading the page."); $("grid").querySelectorAll(".skel").forEach(x=>x.remove()); } }
+}
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeUrl(s){
+  s=(s||"").trim(); if(!s) return "";
+  if(!/^https?:\/\//i.test(s)) s="https://"+s;
+  try{const u=new URL(s); return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch(e){return ""}
+}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return "the store"}}
+function notice(t){$("notice").innerHTML="";if(t){const d=document.createElement("div");d.className="msg";d.textContent=t;$("notice").appendChild(d)}}
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function linkKey(u){try{const x=new URL(safeUrl(u));return (x.hostname.replace(/^www\./,"")+x.pathname.replace(/\/+$/,"")).toLowerCase()}catch(e){return ""}}
+window.onListName=(name,url)=>{const n=norm(name),k=linkKey(url);for(const g of gifts.values()){if(norm(g.name)===n||(k&&linkKey(g.link)===k))return true}return false};
+const isCard=g=>/gift ?card|gift certificate/i.test((g&&g.name)||"");
+function isOwner(){return lsGet("giftOwner")==="1"||/(^|[#&])edit\b/.test(location.hash)}
+window.isOwner=isOwner;
+/* ---------- what this phone or computer claimed ----------
+   Saved in the browser's own database (IndexedDB) with a copy in localStorage, so it survives
+   closing the page and the first paint already knows. Only the device that claimed a gift can unclaim it.
+   Unclaims are kept as dated "gone" records so an older copy can never bring a claim back. */
+const Claims=(function(){
+  const mem=new Map(), LS="giftClaims";
+  const live=c=>!!c&&!c.gone;
+  const merge=c=>{if(!c||!c.id)return;const o=mem.get(c.id);if(!o||(c.at||0)>=(o.at||0))mem.set(c.id,c)};
+  try{JSON.parse(lsGet(LS)||"[]").forEach(merge)}catch(e){}
+  try{ // claims saved by the older version of this page
+    const m=JSON.parse(lsGet("giftMine")||"[]"), d=JSON.parse(lsGet("giftMade")||"[]");
+    m.forEach(id=>{if(!mem.has(id))mem.set(id,{id,made:d.includes(id),at:1})});
+  }catch(e){}
+  const mirror=()=>{lsSet(LS,JSON.stringify([...mem.values()].sort((a,b)=>(a.at||0)-(b.at||0)).slice(-300)));try{localStorage.removeItem("giftMine");localStorage.removeItem("giftMade")}catch(e){}};
+  const opened=new Promise(res=>{
+    try{
+      if(!window.indexedDB) return res(null);
+      const rq=indexedDB.open("jimmys-wish-list",1);
+      rq.onupgradeneeded=()=>{try{rq.result.createObjectStore("claims",{keyPath:"id"})}catch(e){}};
+      rq.onsuccess=()=>res(rq.result); rq.onerror=()=>res(null); rq.onblocked=()=>res(null);
+      setTimeout(()=>res(null),4000);
+    }catch(e){res(null)}
+  });
+  const put=c=>opened.then(d=>{if(d)try{d.transaction("claims","readwrite").objectStore("claims").put(c)}catch(e){}});
+  const ready=opened.then(d=>new Promise(res=>{
+    if(!d) return res(false);
+    try{
+      const q=d.transaction("claims","readonly").objectStore("claims").getAll();
+      q.onsuccess=()=>{(q.result||[]).forEach(merge);try{const st=d.transaction("claims","readwrite").objectStore("claims");mem.forEach(c=>st.put(c))}catch(e){} mirror(); res(true)};
+      q.onerror=()=>res(false);
+    }catch(e){res(false)}
+  }));
+  return {
+    ready,
+    ids:()=>[...mem.values()].filter(live).sort((a,b)=>(a.at||0)-(b.at||0)).map(c=>c.id),
+    has:id=>live(mem.get(id)),
+    get:id=>live(mem.get(id))?mem.get(id):null,
+    add(id,info){const o=live(mem.get(id))?mem.get(id):{};const c=Object.assign({},o,info||{},{id,at:Date.now(),gone:false});mem.set(id,c);mirror();put(c)},
+    drop(id){const c={id,at:Date.now(),gone:true};mem.set(id,c);mirror();put(c)}
+  };
+})();
+function mine(){return Claims.ids()}
+function made(){return Claims.ids().filter(id=>Claims.get(id).made)}
+function addMine(id,created,info){const o=Claims.get(id);Claims.add(id,Object.assign({made:!!created||!!(o&&o.made)},info||{}))}
+window.addMine=addMine; window.claimIds=mine;
+function dropMine(id){Claims.drop(id)}
+/* the gift on the list that matches an idea (globe, stocking, extras) and that this device claimed */
+window.myClaimId=(name,url)=>{const n=norm(name),k=linkKey(url);for(const [id,g] of gifts){if(g.status==="purchased"&&Claims.has(id)&&(norm(g.name)===n||(k&&linkKey(g.link)===k)))return id}return null};
+Claims.ready.then(()=>{if(loaded)render()});
+function imgToJpeg(src){
+  return new Promise((res,rej)=>{
+    if(!src) return rej(new Error("no image"));
+    const i=new Image(); i.onload=()=>{
+      try{
+        const m=600,s=Math.min(1,m/Math.max(i.naturalWidth,i.naturalHeight)), c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(i.naturalWidth*s)); c.height=Math.max(1,Math.round(i.naturalHeight*s));
+        const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(i,0,0,c.width,c.height);
+        res(c.toDataURL("image/jpeg",.82));
+      }catch(e){rej(e)}
+    };
+    i.onerror=()=>rej(new Error("bad image")); i.src=src;
+  });
+}
+window.imgToJpeg=imgToJpeg;
+
+/* ---------- little yellow notes at the bottom of the screen ---------- */
+function toast(msg,opt){
+  opt=opt||{}; const box=$("toasts"), t=el("div","toast"); t.setAttribute("role",opt.alert?"alert":"status");
+  const body=el("div","tbody"); const m=el("div",null,msg); body.appendChild(m);
+  const close=()=>{t.remove()};
+  if(opt.actions&&opt.actions.length){
+    const a=el("div","tacts");
+    opt.actions.forEach(x=>{
+      const b=x.href?el("a","btn "+(x.cls||"")):el("button","btn "+(x.cls||"")); b.textContent=x.label;
+      if(x.href){b.href=x.href;b.target="_blank";b.rel="noopener noreferrer"} else b.type="button";
+      b.addEventListener("click",()=>{if(x.fn)x.fn(); close()}); a.appendChild(b);
+    });
+    body.appendChild(a);
+  }
+  const x=el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Close message"); x.onclick=close;
+  t.append(body,x); box.classList.toggle("top",!!document.querySelector(".ov:not([hidden])")); box.appendChild(t);
+  while(box.children.length>(box.classList.contains("top")?1:2)) box.firstChild.remove();
+  if(opt.timeout!==0) setTimeout(close,opt.timeout||8000);
+  return t;
+}
+window.toast=toast;
+/* remember what someone went off to buy, and nudge them to mark it when they come back */
+let pendingBuy=null, awayAt=0, titleT=0;
+const TITLE=document.title;
+window.noteBuy=info=>{pendingBuy=Object.assign({at:Date.now()},info)};
+function stillOpen(pb){
+  if(!pb) return false;
+  if(pb.kind==="existing"){const g=gifts.get(pb.id); return !!g&&g.status!=="purchased"}
+  return !window.onListName(pb.item.name,pb.item.link);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    awayAt=Date.now();
+    if(pendingBuy&&stillOpen(pendingBuy)&&!calm){let on=false;clearInterval(titleT);titleT=setInterval(()=>{on=!on;document.title=on?"🎁 Don't forget to mark it!":"🎄 "+TITLE},1200)}
+    return;
+  }
+  clearInterval(titleT); document.title=TITLE;
+  const pb=pendingBuy;
+  if(pb&&Date.now()-awayAt>6000&&Date.now()-pb.at<3*3600e3&&stillOpen(pb)){
+    pendingBuy=null;
+    const name=pb.kind==="existing"?gifts.get(pb.id).name:pb.item.name;
+    toast("Did you buy "+name+"? Mark it so nobody else buys it too.",{timeout:0,actions:[
+      {label:"🎁 Yes, mark it taken",cls:"getbtn",fn:()=>{pb.kind==="existing"?claimExisting(pb.id):window.claimNew(pb.item)}},
+      {label:"Not yet",fn:()=>{}}]});
+  }
+});
+
+// light string
+(function(){const l=$("lights");const n=Math.max(12,Math.min(40,Math.round(innerWidth/28)));for(let i=0;i<n;i++)l.appendChild(document.createElement("i"))})();
+/* countdown to Christmas morning: whole days on the green flip digits, the rest on the red LED clock */
+function xmasAt(){const n=new Date();return new Date(n.getFullYear()+(n>=new Date(n.getFullYear(),11,26)?1:0),11,25)}
+function daysLeft(){return Math.max(0,Math.floor((xmasAt()-new Date())/864e5))}
+(function(){
+  const c=$("counter"), clk=$("clock"), cl2=$("clockLab"), lab=document.querySelector("#treeBox .clab"); let shown=null;
+  const pad=n=>String(n).padStart(2,"0");
+  function digits(str){c.innerHTML="";for(const ch of str){const b=document.createElement("b");b.textContent=ch;c.appendChild(b)}}
+  function tick(){
+    const ms=xmasAt()-new Date();
+    if(ms<=0){ if(shown!=="x"){shown="x";digits("🎄");lab.textContent="Merry Christmas!";clk.hidden=cl2.hidden=true;c.setAttribute("aria-label","It's Christmas!")} return; }
+    const s=Math.floor(ms/1000), d=Math.floor(s/86400);
+    if(shown!==d){shown=d;digits(String(d).padStart(2,"0"));lab.textContent=d===1?"day till Christmas":"days till Christmas";c.setAttribute("aria-label",d+(d===1?" day":" days")+" until Christmas")}
+    clk.textContent=pad((s%86400)/3600|0)+":"+pad((s%3600)/60|0)+":"+pad(s%60);
+  }
+  c.setAttribute("role","img"); tick(); setInterval(tick,1000);
+})();
+// back-to-top button once you're a couple of screens down
+(function(){const t=$("totop");let on=false;addEventListener("scroll",()=>{const v=scrollY>innerHeight*1.6;if(v!==on){on=v;t.hidden=!v}},{passive:true});t.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm?"auto":"smooth"});setTimeout(()=>{const h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},calm?0:500)}})();
+// visitor counter (it's 1998, every page needs one)
+(function(){
+  let n=parseInt(lsGet("giftVisits")||"0",10)+1; lsSet("giftVisits",String(n));
+  const v=String(1224+n).padStart(7,"0"), o=$("hits"); o.setAttribute("aria-label","visitor number "+(1224+n));
+  for(const ch of v){const b=document.createElement("b");b.textContent=ch;o.appendChild(b)}
+})();
+// candy-stripe placeholders while the list loads
+(function(){const g=$("grid");for(let i=0;i<4;i++){const c=el("div","card skel");c.setAttribute("aria-hidden","true");c.innerHTML='<div class="ph"></div><div class="cinfo"><div class="sk w80"></div><div class="sk w40"></div></div><div class="acts"></div>';g.appendChild(c)}})();
+/* ---------- carol_of_the_bells.mid ----------
+   "Shchedryk" (Mykola Leontovych, 1916, public domain) played through GeneralUser GS, a Roland GS style
+   sound bank from 2000, and saved as a seamless 30-second loop. 5 seconds of quiet, then full volume.
+   Browsers only allow sound once someone has tapped, clicked or pressed a key on the page, so when the
+   browser blocks it, it starts on that first tap anywhere instead. Pressing Stop is remembered on this device. */
+(function(){
+  const btn=$("musicBtn"), lbl=$("mnow"), SRC="/carol.mp3", A0=1, A1=31; /* loop points inside the file */
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){ btn.hidden=true; lbl.hidden=true; return; }
+  let ac=null, gain=null, buf=null, src=null, playing=false, due=false, loadP=null, counting=false, keepAlive=null;
+  let wanted=lsGet("giftMusic")!=="off";
+  function ctx(){
+    if(!ac) ac=new AC();
+    if(!gain){ gain=ac.createGain(); gain.gain.value=1; gain.connect(ac.destination);
+      ac.onstatechange=()=>{ if(ac.state==="running"&&due&&wanted&&!document.hidden) begin(); }; }
+    return ac;
+  }
+  function load(){ return loadP||(loadP=fetch(SRC).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.arrayBuffer(); }).then(ab=>new Promise((res,rej)=>ctx().decodeAudioData(ab,res,rej))).then(b=>(buf=b))); }
+  function ui(){
+    btn.setAttribute("aria-pressed",String(playing)); btn.textContent=playing?"⏹ Stop the music":"🎵 Play the music";
+    lbl.classList.toggle("on",playing);
+    lbl.textContent=playing?"♫ NOW PLAYING: carol_of_the_bells.mid":((wanted&&due)?"♫ carol_of_the_bells.mid · tap anywhere for music":"♫ carol_of_the_bells.mid");
+  }
+  function begin(){ /* from the top of the loop, at full volume */
+    if(src||!buf||!wanted||!ac||ac.state!=="running") return;
+    src=ac.createBufferSource(); src.buffer=buf; src.loop=true; src.loopStart=A0; src.loopEnd=A1;
+    src.connect(gain); src.start(0,A0); playing=true; ui();
+  }
+  function stop(){ if(src){ try{src.stop()}catch(e){} try{src.disconnect()}catch(e){} src=null; } if(keepAlive){ keepAlive.pause(); } playing=false; ui(); }
+  function unlock(){
+    const c=ctx();
+    if(navigator.audioSession){ try{ navigator.audioSession.type="playback"; }catch(e){} }
+    else if(!keepAlive&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))){
+      /* older iPhones mute web audio on the silent switch unless a normal audio element is playing */
+      try{ keepAlive=new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAADgAABm0ALCwsLCwsLDw8PDw8PDxNTU1NTU1NXV1dXV1dXW1tbW1tbW19fX19fX19jo6Ojo6Ojp6enp6enp6erq6urq6urr6+vr6+vr7Pz8/Pz8/P39/f39/f3+/v7+/v7+//////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDaQAAAAAAAAZtL+ircQAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=="); keepAlive.loop=true; keepAlive.play().catch(()=>{}); }catch(e){}
+    }
+    if(c.state!=="running"){ try{ const p=c.resume(); if(p&&p.then) p.then(()=>{ if(due) begin(); },()=>{}); }catch(e){} }
+  }
+  function countdown(){ if(counting) return; counting=true; setTimeout(()=>{ due=true; ui(); if(wanted) load().then(()=>{ unlock(); begin(); },()=>{}); },5000); }
+  /* any tap or key press counts as permission (the music button handles itself) */
+  function onGesture(e){
+    if(!wanted||(e.target&&e.target.closest&&e.target.closest("#musicBtn"))) return;
+    unlock(); if(due) load().then(begin,()=>{});
+  }
+  ["pointerdown","touchend","click","keydown"].forEach(t=>document.addEventListener(t,onGesture,true));
+  ctx(); load().catch(()=>{});
+  countdown();
+  btn.onclick=()=>{
+    if(playing){ stop(); wanted=false; lsSet("giftMusic","off"); return; }
+    wanted=true; due=true; lsSet("giftMusic","on"); unlock(); if(keepAlive) keepAlive.play().catch(()=>{}); ui();
+    load().then(()=>{ if(ac.state==="running") begin(); else unlock(); },()=>toast("Sorry, the music couldn't load. Try again in a moment."));
+  };
+  document.addEventListener("visibilitychange",()=>{
+    if(!ac) return;
+    if(document.hidden){ if(ac.state==="running") ac.suspend().catch(()=>{}); if(keepAlive) keepAlive.pause(); }
+    else if(wanted&&due){ const p=ac.resume(); if(p&&p.catch) p.catch(()=>{}); if(keepAlive&&playing) keepAlive.play().catch(()=>{}); }
+  });
+  ui();
+})();
+
+/* ---------- gift cards ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function buyLink(u,name,id){
+  const a=el("a","btn buybtn"); a.href=u; a.target="_blank"; a.rel="noopener noreferrer";
+  if(id) a.addEventListener("click",()=>window.noteBuy({kind:"existing",id,name}));
+  a.append("🛒 Buy it here"); const d=el("span","dom","at "+host(u)); a.appendChild(d);
+  a.setAttribute("aria-label","Buy "+name+" at "+host(u)+" (opens the store)");
+  return a;
+}
+function unclaimBtn(id,name){
+  const b=el("button","btn unbtn","↩ Unclaim"); b.type="button"; b.setAttribute("aria-label","Unclaim "+name+" (put it back on the list)");
+  b.onclick=()=>{b.disabled=true;b.textContent="Unclaiming...";undo(id).finally(()=>{b.disabled=false;b.textContent="↩ Unclaim"})};
+  return b;
+}
+function card(id,g){
+  const taken=g.status==="purchased", mineIt=Claims.has(id), owner=isOwner(), u=safeUrl(g.link);
+  const c=el("article","card"+(taken?" taken":"")); c.dataset.id=id;
+  const ph=el(u?"a":"div","ph");
+  if(u){ph.href=u;ph.target="_blank";ph.rel="noopener noreferrer";ph.tabIndex=-1;ph.setAttribute("aria-hidden","true");if(!taken)ph.addEventListener("click",()=>window.noteBuy({kind:"existing",id,name:g.name}))}
+  if(g.photo&&/^(https:\/\/|\/)/.test(g.photo)){const i=new Image(); i.alt=""; i.loading="lazy"; i.decoding="async"; i.onerror=()=>{i.dataset.broken="1"}; i.src=g.photo; ph.appendChild(i)}
+  else{ph.classList.add("none"); ph.textContent="🎁"}
+  c.appendChild(ph);
+  const bd=el("div","badges");
+  if(!taken&&(g.hot||0)>=80) bd.appendChild(el("span","badge hot","🔥 Hot right now"));
+  if(isCard(g)) bd.appendChild(el("span","badge","🎟️ Gift card"));
+  else if(g.category&&CAT_ICON[g.category]) bd.appendChild(el("span","badge",CAT_ICON[g.category]+" "+g.category));
+  const b=el("div","cinfo");
+  if(bd.children.length) b.appendChild(bd);
+  b.appendChild(el("h3",null,g.name));
+  if(isCard(g)) b.appendChild(el("div","price any","Any amount"));
+  else if(g.price!=null) b.appendChild(el("div","price",money(g.price)));
+  if(g.notes) b.appendChild(el("p","notes",g.notes));
+  const acts=el("div","acts");
+  if(taken){
+    acts.appendChild(el("p","takenmsg",mineIt?"✓ You're getting this":(g.boughtBy?("✓ "+g.boughtBy+" is getting this"):"✓ Someone is getting this")));
+    if(mineIt){
+      if(u) acts.appendChild(buyLink(u,g.name));
+      acts.appendChild(unclaimBtn(id,g.name));
+      if(window.giftHasBundle&&window.giftHasBundle(id)){const row=el("div","tools"),bb=el("button","linkbtn","See 3 extras that go with it");bb.type="button";bb.onclick=()=>window.giftBundle(id);row.appendChild(bb);acts.appendChild(row)}
+    }
+  }else{
+    if(u) acts.appendChild(buyLink(u,g.name,id));
+    const gb=el("button","btn getbtn","🎁 I'll get this"); gb.type="button"; gb.setAttribute("aria-label","I'll get "+g.name);
+    gb.onclick=()=>claimExisting(id); acts.appendChild(gb);
+  }
+  c.appendChild(b); c.appendChild(acts);
+  if(owner){
+    const t=el("div","tools");
+    const eb=el("button","linkbtn","edit"); eb.type="button"; eb.onclick=()=>openForm(id);
+    const db=el("button","linkbtn","delete"); db.type="button"; db.onclick=()=>confirmDel(id,g.name);
+    t.append(eb,db);
+    if(taken){const rb=el("button","linkbtn","mark not taken");rb.type="button";rb.onclick=()=>save(id,{status:"idea",boughtBy:""});t.appendChild(rb)}
+    c.appendChild(t);
+  }
+  return c;
+}
+
+/* ---------- sort + filter ---------- */
+function passes(g){
+  if(F.cat==="cards"){if(!isCard(g))return false}
+  else if(F.cat!=="all"&&g.category!==F.cat) return false;
+  if(F.price!=="any"&&!isCard(g)){
+    const p=g.price; if(p==null) return false;
+    if(F.price==="u25"&&!(p<25)) return false;
+    if(F.price==="25-75"&&!(p>=25&&p<75)) return false;
+    if(F.price==="75-200"&&!(p>=75&&p<200)) return false;
+    if(F.price==="200"&&!(p>=200)) return false;
+  }
+  return true;
+}
+const hotOf=g=>typeof g.hot==="number"?g.hot:50;
+function cmp(a,b){
+  const A=a[1],B=b[1];
+  if(F.sort==="low"||F.sort==="high"){
+    const pa=isCard(A)||A.price==null?null:A.price, pb=isCard(B)||B.price==null?null:B.price;
+    if(pa==null&&pb==null) return hotOf(B)-hotOf(A);
+    if(pa==null) return 1; if(pb==null) return -1;
+    return F.sort==="low"?pa-pb:pb-pa;
+  }
+  if(F.sort==="new") return (B.createdAt||0)-(A.createdAt||0);
+  return (hotOf(B)-hotOf(A))||((B.createdAt||0)-(A.createdAt||0));
+}
+function buildChips(){
+  const cc=$("catChips"), pc=$("priceChips");
+  const cats=[["all","All"],...CATS.map(([n,i])=>[n,i+" "+n]),["cards","🎟️ Gift cards"]];
+  cats.forEach(([v,l])=>{const b=el("button","chip",l);b.type="button";b.dataset.v=v;b.onclick=()=>{F.cat=v;saveF();render()};cc.appendChild(b)});
+  PRICES.forEach(([v,l])=>{const b=el("button","chip",l);b.type="button";b.dataset.v=v;b.onclick=()=>{F.price=v;saveF();render()};pc.appendChild(b)});
+  const s=$("sortSel"); s.value=F.sort; s.onchange=()=>{F.sort=s.value;saveF();render()};
+  const cs=$("catSel"), ps=$("priceSel");
+  cats.forEach(([v,l])=>{const o=el("option",null,l);o.value=v;cs.appendChild(o)});
+  PRICES.forEach(([v,l])=>{const o=el("option",null,l);o.value=v;ps.appendChild(o)});
+  cs.onchange=()=>{F.cat=cs.value;saveF();render()}; ps.onchange=()=>{F.price=ps.value;saveF();render()};
+  $("clearF").onclick=()=>{F.cat="all";F.price="any";saveF();render()};
+  const fc=$("fCat"); CATS.forEach(([n,i])=>{const o=el("option",null,i+" "+n);o.value=n;fc.appendChild(o)});
+}
+const els=new Map();
+function place(container,list,keep){
+  let prev=null;
+  list.forEach(([id,g])=>{
+    keep.add(id);
+    const sig=JSON.stringify([g.name,g.status,g.boughtBy,g.price,g.link,g.notes,g.category,g.hot,g.photoKey||"",Claims.has(id),isOwner(),!!(window.giftHasBundle&&g.status==="purchased"&&window.giftHasBundle(id))]);
+    let e=els.get(id);
+    if(!e||e.sig!==sig){const n=card(id,g); if(e) e.el.replaceWith(n); e={el:n,sig}; els.set(id,e)}
+    else{const im=e.el.querySelector("img[data-broken]"); if(im&&g.photo){im.removeAttribute("data-broken"); im.src=g.photo}}
+    const want=prev?prev.nextSibling:container.firstChild;
+    if(e.el!==want) container.insertBefore(e.el,want);
+    prev=e.el;
+  });
+}
+let STUFF_N=0; window.setStuffCount=n=>{STUFF_N=n;ticker()};
+function ticker(){
+  if(!loaded) return;
+  let need=0; gifts.forEach(g=>{if(g.status!=="purchased")need++});
+  const d=daysLeft(), t="★ "+need+" GIFTS STILL NEEDED ★ "+d+(d===1?" DAY":" DAYS")+" TILL CHRISTMAS ★ "+(STUFF_N?STUFF_N+" STOCKING STUFFERS UNDER $15 ★ ":"")+"SHAKE THE SNOW GLOBE FOR MORE IDEAS ★ NO PEEKING, JIMMY!!! ★";
+  const tk=$("ticker"); if(tk.textContent!==t) tk.textContent=t;
+}
+function renderPicks(){
+  const ids=mine().filter(id=>{const g=gifts.get(id);return g&&g.status==="purchased"});
+  const box=$("picks"), ul=$("picksList"); box.hidden=!ids.length; ul.innerHTML="";
+  ids.forEach(id=>{
+    const g=gifts.get(id), li=el("li"); li.appendChild(el("span","pn",g.name));
+    const u=safeUrl(g.link); if(u) li.appendChild(buyLink(u,g.name));
+    li.appendChild(unclaimBtn(id,g.name));
+    ul.appendChild(li);
+  });
+}
+function render(){
+  if(loaded) $("grid").querySelectorAll(".skel").forEach(e=>e.remove());
+  const all=[...gifts.entries()];
+  const avail=all.filter(([,g])=>g.status!=="purchased"), tk=all.filter(([,g])=>g.status==="purchased");
+  $("sNeed").textContent=loaded?avail.length:"-"; $("sTaken").textContent=loaded?tk.length:"-"; $("count").textContent=loaded?avail.length:"...";
+  const tot=all.length, pct=tot?Math.round(tk.length/tot*100):0;
+  $("meterFill").style.width=pct+"%"; $("meterPct").textContent=loaded?(pct+"% taken"):"Gift-o-meter";
+  $("meter").setAttribute("aria-label",tk.length+" of "+tot+" gifts taken");
+  $("meterTxt").textContent=!loaded?"":(tk.length===0?"Be the first to pick one!":(avail.length===0?"Every gift is taken. Ho ho ho!":tk.length+" of "+tot+" gifts are taken"));
+  renderPicks(); ticker();
+  const shownA=avail.filter(([,g])=>passes(g)).sort(cmp), shownT=tk.filter(([,g])=>passes(g)).sort(cmp);
+  const keep=new Set();
+  place($("grid"),shownA,keep); place($("tgrid"),shownT,keep);
+  els.forEach((e,id)=>{if(!keep.has(id)){e.el.remove();els.delete(id)}});
+  const filtered=F.cat!=="all"||F.price!=="any";
+  const em=$("empty");
+  em.hidden=shownA.length>0||!loaded;
+  em.textContent=!loaded?"Loading...":(!avail.length?(gifts.size?"Everything is taken! Try the stocking stuffers 🧦":"No gifts yet!"):"Nothing matches those choices.");
+  $("takenBox").hidden=!shownT.length; $("tCount").textContent=shownT.length;
+  $("showing").textContent=loaded?(filtered?("Showing "+shownA.length+" of "+avail.length+" gifts"):(avail.length+" gifts still needed")):"🧝 The elves are fetching the list...";
+  $("clearF").hidden=!filtered;
+  [...$("catChips").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===F.cat)));
+  [...$("priceChips").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===F.price)));
+  if($("sortSel").value!==F.sort) $("sortSel").value=F.sort;
+  if($("catSel").value!==F.cat) $("catSel").value=F.cat;
+  if($("priceSel").value!==F.price) $("priceSel").value=F.price;
+  if(window.stockingRefresh) window.stockingRefresh();
+  if(window.globeRefreshCaption) window.globeRefreshCaption();
+}
+
+/* ---------- I'll get this ---------- */
+let claimCtx=null, lastFocus=null;
+function openClaim(ctx){
+  return new Promise(res=>{
+    if(claimCtx) claimCtx.res(false);
+    claimCtx=Object.assign({res},ctx); lastFocus=document.activeElement;
+    const g=ctx.mode==="existing"?gifts.get(ctx.id):ctx.item;
+    $("cName").textContent=g.name;
+    $("cPrice").textContent=isCard(g)?"Any amount":(g.price!=null?(ctx.mode==="new"&&g.price<20?"$"+Number(g.price).toFixed(2).replace(/\.00$/,""):money(g.price)):"");
+    const im=$("cImg"), src=ctx.mode==="existing"?g.photo:g.img; im.hidden=!src; if(src) im.src=src;
+    $("cMe").value=lsGet("giftMe"); $("cErr").textContent=""; $("cYes").disabled=false; $("cYes").textContent="Yes, mark it taken";
+    $("cov").hidden=false; setTimeout(()=>{ $("cMe").value?$("cYes").focus():$("cMe").focus() },60);
+  });
+}
+function closeClaim(ok){
+  if($("cov").hidden) return;
+  $("cov").hidden=true; const c=claimCtx; claimCtx=null;
+  if(lastFocus&&document.contains(lastFocus)) try{lastFocus.focus()}catch(e){}
+  if(c) c.res(!!ok);
+}
+function claimExisting(id){return openClaim({mode:"existing",id})}
+function thanks(name,u,me,id){
+  const acts=[]; if(u) acts.push({label:"🛒 Buy it now",href:u,cls:"buybtn"}); if(id) acts.push({label:"↩ Unclaim",cls:"unbtn",fn:()=>undo(id)});
+  toast("✓ Thanks"+(me?", "+me:"")+"! "+name+" is marked as taken.",{actions:acts,timeout:12000});
+}
+window.claimNew=item=>openClaim({mode:"new",item});
+$("cYes").onclick=async()=>{
+  const c=claimCtx; if(!c) return;
+  const me=$("cMe").value.trim(); lsSet("giftMe",me);
+  const yes=$("cYes"); yes.disabled=true; yes.textContent="Saving...";
+  try{
+    if(c.mode==="existing"){
+      await refresh();
+      const g=gifts.get(c.id);
+      if(!g){$("cErr").textContent="That gift isn't on the list anymore.";yes.textContent="Yes, mark it taken";return}
+      if(g.status==="purchased"){$("cErr").textContent="Someone just took this one! Pick another?";yes.textContent="Yes, mark it taken";return}
+      gifts.set(c.id,Object.assign({},g,{status:"purchased",boughtBy:me})); addMine(c.id,false,{name:g.name}); render();
+      await api("PATCH",c.id,{status:"purchased",boughtBy:me});
+      closeClaim(true); burst($("picks"));
+      await refresh();
+      const say=()=>thanks(g.name,safeUrl(g.link),me,c.id);
+      if(window.giftHasBundle&&window.giftHasBundle(c.id)){window.afterBundle=say} else say();
+      if(window.giftPurchased) window.giftPurchased(c.id);
+    }else{
+      const it=c.item;
+      if(window.onListName(it.name,it.link)){$("cErr").textContent="Someone just took this one! Pick another?";yes.textContent="Yes, mark it taken";return}
+      const photo=await imgToJpeg(it.img).catch(()=>"");
+      const r=await api("POST",null,{name:it.name,price:it.price,link:it.link,notes:it.notes||"",forWho:"Jimmy",status:"purchased",boughtBy:me,category:it.category||"",photo});
+      const nid=r&&r.gift&&r.gift.id;
+      if(nid){addMine(nid,r.created!==false,{name:it.name,item:{name:it.name,price:it.price,link:it.link,notes:it.notes||"",category:it.category||"",img:/^data:/.test(it.img||"")?"":it.img}}); gifts.set(nid,r.gift)}
+      render(); closeClaim(true); thanks(it.name,safeUrl(it.link),me,nid); refresh();
+    }
+  }catch(e){
+    if(c.mode==="existing"&&Claims.has(c.id)) dropMine(c.id); /* undo the early "you're getting this" */
+    refresh();
+    if(e.code==="already_taken"){$("cErr").textContent="Someone just took this one! Pick another?"; yes.textContent="Yes, mark it taken"; return}
+    $("cErr").textContent="Couldn't save that: "+e.message+". Please try again."; yes.disabled=false; yes.textContent="Yes, mark it taken";
+  }
+};
+$("cNo").onclick=()=>closeClaim(false); $("cx").onclick=()=>closeClaim(false);
+$("cov").addEventListener("mousedown",e=>{if(e.target===$("cov"))closeClaim(false)});
+$("cMe").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("cYes").click()}});
+async function undo(id){
+  const g=gifts.get(id), rec=Claims.get(id);
+  if(!g){dropMine(id);render();return true}
+  try{
+    const wasNew=!!(rec&&rec.made);
+    if(wasNew){await api("DELETE",id); gifts.delete(id)}
+    else{gifts.set(id,Object.assign({},g,{status:"idea",boughtBy:""})); render(); await api("PATCH",id,{status:"idea",boughtBy:""})}
+    dropMine(id); render(); refresh();
+    const again=wasNew?(rec.item?()=>window.claimNew(rec.item):null):()=>claimExisting(id);
+    toast("↩ Unclaimed. "+g.name+" is back on the list for someone else.",{actions:again?[{label:"🎁 Claim it again",cls:"getbtn",fn:again}]:[]});
+    return true;
+  }catch(e){toast("Couldn't unclaim that: "+e.message+". Please try again.",{alert:true});return false}
+}
+window.unclaim=undo;
+
+/* ---------- Jimmy's edit mode ---------- */
+async function save(id,patch){
+  const g=gifts.get(id); if(g){gifts.set(id,Object.assign({},g,patch)); render()}
+  try{await api("PATCH",id,patch); notice("")}catch(e){notice("Couldn't save: "+e.message+". Try again.")}
+  refresh();
+}
+function applyOwner(){
+  const o=isOwner(); $("addBtn").hidden=!o; document.body.classList.toggle("owner",o);
+  $("ownerBtn").textContent=o?"Done editing (back to the family view)":"🔒 Jimmy's edit mode";
+}
+$("ownerBtn").onclick=()=>{
+  const on=!isOwner(); lsSet("giftOwner",on?"1":"");
+  if(!on&&/edit/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search);
+  applyOwner(); render();
+};
+function confirmDel(id,name){
+  const ov=el("div","ov"), m=el("div","modal"); m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Delete gift");
+  const tb=el("div","tbar"); tb.appendChild(el("h2",null,"Delete this gift?"));
+  const mb=el("div","mb"); const p=el("p",null,name); p.style.margin="0"; p.style.fontWeight="700";
+  const a=el("div","macts"); const no=el("button","btn","Keep it"); no.type="button"; const yes=el("button","btn big","Delete"); yes.type="button"; yes.style.width="auto";
+  a.append(no,yes); mb.append(p,a); m.append(tb,mb); ov.appendChild(m); document.body.appendChild(ov); no.focus();
+  no.onclick=()=>ov.remove();
+  yes.onclick=async()=>{ov.remove(); try{await api("DELETE",id); gifts.delete(id); render()}catch(e){notice("Couldn't delete: "+e.message)} refresh()};
+}
+function resize(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const m=520, s=Math.min(1,m/Math.max(img.width,img.height));
+      const c=document.createElement("canvas"); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+      const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",.72));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"))};
+    img.src=url;
+  });
+}
+function openForm(id){
+  editing=id||null; photoData=undefined; $("err").textContent="";
+  const g=id?gifts.get(id):null;
+  $("mTitle").textContent=g?"Edit gift":"Add a gift";
+  $("fName").value=g?g.name:""; $("fPrice").value=g&&g.price!=null?g.price:""; $("fLink").value=g?(g.link||""):"";
+  $("fCat").value=g&&g.category?g.category:""; $("fNotes").value=g?(g.notes||""):"";
+  $("fPhoto").value=""; const t=$("thumb"); if(g&&g.photo){t.src=g.photo;t.hidden=false}else{t.hidden=true;t.removeAttribute("src")}
+  $("ov").hidden=false; $("fName").focus();
+}
+function closeForm(){$("ov").hidden=true}
+$("addBtn").onclick=()=>openForm();
+$("cancel").onclick=closeForm; $("xBtn").onclick=closeForm;
+$("ov").addEventListener("mousedown",e=>{if(e.target===$("ov"))closeForm()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return; if(!$("ov").hidden)closeForm(); if(!$("cov").hidden)closeClaim(false)});
+$("fPhoto").onchange=async()=>{
+  const f=$("fPhoto").files[0]; if(!f) return;
+  try{photoData=await resize(f); $("thumb").src=photoData; $("thumb").hidden=false; $("err").textContent=""}
+  catch(e){$("err").textContent="Not a readable image. Try a JPG or PNG."}
+};
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const name=$("fName").value.trim(); if(!name){$("err").textContent="Enter a gift name.";return}
+  const rawLink=$("fLink").value.trim(); const link=safeUrl(rawLink);
+  if(rawLink&&!link){$("err").textContent="That link doesn't look right.";return}
+  const pr=$("fPrice").value;
+  const data={name,price:pr===""?null:Number(pr),link,notes:$("fNotes").value.trim(),category:$("fCat").value};
+  $("save").disabled=true;
+  try{
+    if(editing){ if(photoData!==undefined) data.photo=photoData; await api("PATCH",editing,data); }
+    else{ await api("POST",null,Object.assign({},data,{photo:photoData||"",status:"idea",forWho:"Jimmy"})); }
+    closeForm(); burst($("addBtn")); refresh();
+  }catch(e){$("err").textContent="Couldn't save: "+e.message+". Try again."}
+  $("save").disabled=false;
+};
+
+/* ---------- sparkles ---------- */
+const SP=["✦","★","❄","✧","✶"], SC=["#ffe02a","#ff2a4d","#2aff6a","#2ab4ff","#fff","#d42aff"];
+function spark(x,y,spread){
+  const s=document.createElement("span"); s.className="spark"; s.textContent=SP[Math.random()*SP.length|0];
+  s.style.left=x+"px"; s.style.top=y+"px"; s.style.color=SC[Math.random()*SC.length|0];
+  s.style.setProperty("--dx",(Math.random()-.5)*spread+"px"); s.style.setProperty("--dy",(Math.random()*.8+.2)*spread*.8+"px");
+  document.body.appendChild(s); setTimeout(()=>s.remove(),820);
+}
+function burst(e){if(calm||!e)return;const r=e.getBoundingClientRect();for(let i=0;i<24;i++)spark(r.left+r.width/2,r.top+r.height/2,160)}
+if(!calm&&matchMedia("(hover:hover)").matches){let last=0;addEventListener("pointermove",e=>{const t=performance.now();if(t-last<30)return;last=t;spark(e.clientX,e.clientY,40)},{passive:true})}
+// falling snow
+(function(){
+  if(calm) return;
+  const cv=$("snow"), cx=cv.getContext("2d"); let W,H,flakes=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(200,Math.round(W*H/6000));flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.5+Math.random()*1.6,d:Math.random()*6.28}))}
+  size(); addEventListener("resize",size);
+  (function tick(){
+    if(!document.hidden){
+      cx.clearRect(0,0,W,H); cx.fillStyle="rgba(255,255,255,.9)"; cx.beginPath();
+      for(const f of flakes){f.y+=f.s;f.d+=.015;f.x+=Math.sin(f.d)*.8;if(f.y>H){f.y=-4;f.x=Math.random()*W}cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,6.28)}
+      cx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+buildChips(); applyOwner(); render();
+refresh();
+setInterval(()=>{if(!document.hidden&&$("ov").hidden&&$("cov").hidden)refresh()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+</script>
+<script src="/globe.js"></script>
+<script src="/stocking.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "family-christmas-gift-list",
+  "private": true,
+  "version": "1.0.0",
+  "description": "90s-style family gift list page that saves to a Notion database through a Vercel function.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/gifts.test.js"
+  }
+}
