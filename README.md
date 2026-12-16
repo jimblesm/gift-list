@@ -35,8 +35,30 @@ Optional: `NOTION_DATA_SOURCE_ID` overrides the database (defaults to the gift l
   "You're getting" at the top of the list with **↩ Unclaim**, which puts a gift back on the list.
   Only the device that claimed a gift can unclaim it; your edit mode can clear any claim.
 - If someone taps **Buy it here** and comes back without claiming, the page asks if they bought it.
-- Your add / edit / delete tools are hidden. Open "Jimmy's edit mode" at the bottom of the page
-  (or add `#edit` to the address) to show them. Deleted gifts go to Notion's trash.
+- Your add / edit / delete tools only open from your workshop page: tap **✏️ Edit the list** there.
+  That tab gets edit mode (and a "Jimmy's edit mode" switch at the bottom); it's gone when the tab closes.
+  Nobody else sees the switch, and the server refuses edits, deletes and new gifts without your code.
+  Deleted gifts go to Notion's trash.
+- Hiding: your workshop page has a **Hide** button for every gift, snow globe idea, stocking stuffer
+  and add-on. Hidden things vanish for everyone within about 15 seconds; nothing is deleted. Nothing on
+  the main page links to it. The link (with its secret code) is in `_secret-link.txt`, which is never
+  deployed. Hidden gifts are ticked in Notion's **Hidden** column; hidden extras are listed in one
+  "⚙️ Site settings" row in the same database (leave that row alone). The code is the `ADMIN_KEY`
+  env var in Vercel (`vercel env add ADMIN_KEY`), which must be set or the workshop won't open. To change
+  it, set a new value and redeploy; the link becomes `/workshop#<new code>`.
+- On claimed gifts the giver's name is hidden until someone taps **Show name**.
+- Who can change what (enforced on the server, `api/_lib/guard.js` and `api/_lib/gifts.js`):
+  - Claiming and unclaiming only work from **Washington state** (Vercel's IP location). Everyone else can
+    browse and use the Buy links; the page tells them why the buttons don't work. Your code skips this.
+    `ALLOWED_REGIONS` (e.g. `US-WA,US-OR`) widens it; `GEO_LOCK=0` turns it off.
+  - A claim hands that device a token; only it (or you) can undo the claim. Claims made before this
+    update have no token, so only you can undo those (edit mode, "mark not taken").
+  - The family can only add the site's own ideas (globe, stocking, add-ons); the server fills in the
+    name, price, link, note and picture itself. The only thing they type is their name, and it has to
+    look like a name (no links, code or "ignore your instructions" text).
+  - Changes must come from this site's own pages as JSON (other websites can't post here), bodies are
+    small, and one place can make at most 30 changes per 10 minutes.
+  - The pages send a Content-Security-Policy and other security headers (`vercel.json`).
 - The page refreshes every 15 seconds, so other people's changes show up within that.
 - Photos are uploaded into the Notion Photo column. Notion's free plan caps uploads at 5 MB;
   the page shrinks photos well under that.
@@ -51,7 +73,9 @@ Optional: `NOTION_DATA_SOURCE_ID` overrides the database (defaults to the gift l
 - To change the music, edit `_build/music/compose.py`, then run `compose.py` and `render.py`
   (needs `pip install mido tinysoundfont` and the GeneralUser GS .sf2), and encode with
   `ffmpeg -i carol_loop.wav -b:a 128k carol.mp3`.
-- The visitor counter counts visits per device on top of a made-up starting number. It's decoration.
+- The visitor counter is real: each browser's first visit in a tab adds one (at most once per half hour per
+  browser, so reloads don't pump it up), stored in the **Hits** column of the "⚙️ Site settings" row in Notion.
+  It was seeded with 1,100, the page loads Vercel recorded before it existed. Edit Hits in Notion to change it.
 
 ## Agents and MCP
 

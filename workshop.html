@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b7a35">
+<title>Jimmy's workshop</title>
+<!-- Not linked from anywhere. Opened with the secret link: /workshop#<key>. The key only lives in the link
+     (after the #, so it is never sent to the server as part of the address) and goes to the API as X-Admin-Key. -->
+<style>
+:root{--red:#d10f2f;--green:#0b7a35;--ink:#1a1a1a;--mut:#5b5b63;--bg:#f5efe3;--line:#e2d9c6;--paper:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(#0b7a35,#075a26);color:#fff;padding:1rem 1rem 1.1rem;border-bottom:.3rem solid var(--red)}
+header h1{margin:0;font-size:1.5rem;line-height:1.2}
+header p{margin:.35rem 0 0;max-width:40rem;opacity:.95}
+header .edit{margin-top:.75rem;font:inherit;font-weight:800;min-height:2.75rem;padding:.45rem 1rem;border-radius:.6rem;border:2px solid #fff;background:#fff;color:var(--green);cursor:pointer;text-align:left}
+header .edit:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.wrap{max-width:46rem;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 1rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center}
+.bar input{flex:1 1 12rem;min-width:0;font:inherit;padding:.6rem .8rem;border:2px solid #c9bea8;border-radius:.6rem;background:#fff;min-height:2.75rem}
+.bar input:focus{outline:3px solid #ffd400;outline-offset:1px;border-color:var(--green)}
+.seg{display:flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--green);border-radius:.6rem;overflow:hidden;flex:0 1 auto}
+.seg button{flex:1 1 auto;font:inherit;font-weight:700;border:0;background:#fff;color:var(--green);padding:.5rem .8rem;min-height:2.6rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.seg button+button{border-left:2px solid var(--green)}
+section{margin:1rem 0 1.25rem}
+section>h2{margin:0;padding:.35rem 1rem;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:baseline}
+section>h2 small{font-weight:600;color:var(--mut);font-size:.875rem}
+section>p.sub{margin:0 1rem .45rem;color:var(--mut);font-size:.875rem}
+ul{list-style:none;margin:0;padding:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+li.row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+li.row:last-child{border-bottom:0}
+li.row[hidden]{display:none}
+.pic{width:3.4rem;height:3.4rem;flex:none;border-radius:.45rem;background:#fff center/contain no-repeat;border:1px solid #eee}
+.info{flex:1 1 9rem;min-width:0}
+.nm{font-weight:650;overflow-wrap:anywhere}
+.meta{color:var(--mut);font-size:.875rem;display:flex;flex-wrap:wrap;gap:.15rem .5rem;align-items:center}
+.tag{font-size:.75rem;font-weight:800;letter-spacing:.03em;padding:.05rem .4rem;border-radius:.3rem;background:#e8e2d4;color:#3d3a33}
+.tag.off{background:#444;color:#fff}
+.tag.got{background:#dff5e3;color:#0a4f22}
+.tbtn{font:inherit;font-weight:800;min-height:2.75rem;min-width:6.2rem;padding:.4rem 1rem;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer;flex:none;margin-left:auto}
+.tbtn:focus-visible,.seg button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+li.off{background:#efeadf}
+li.off .pic,li.off .nm{opacity:.5}
+li.off .nm{text-decoration:line-through;text-decoration-thickness:2px}
+li.off .tbtn{background:var(--green);border-color:var(--green);color:#fff}
+.empty{padding:1rem;color:var(--mut)}
+.gate{margin:2rem 1rem;padding:1.25rem;background:#fff;border:2px dashed var(--red);border-radius:.75rem}
+.gate h2{margin:0 0 .4rem;font-size:1.2rem}
+.gate button{font:inherit;font-weight:700;margin-top:.6rem;min-height:2.75rem;padding:.4rem 1rem;border-radius:.6rem;border:2px solid var(--green);background:var(--green);color:#fff}
+footer{padding:.5rem 1rem 6rem;color:var(--mut);font-size:.9rem}
+footer a{color:var(--green);font-weight:700}
+#toast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(34rem,calc(100% - 1.5rem));background:#1f1f22;color:#fff;border-radius:.8rem;padding:.7rem .9rem;display:flex;gap:.75rem;align-items:center;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.3);z-index:20;font-size:min(1rem,5vw)}
+#toast[hidden]{display:none}
+#toast span{flex:1;min-width:0;overflow-wrap:anywhere}
+#toast button{font:inherit;font-weight:800;color:#ffd400;background:none;border:2px solid #ffd400;border-radius:.5rem;padding:.3rem .8rem;min-height:2.5rem;cursor:pointer;flex:none}
+@media (prefers-reduced-motion:no-preference){li.row{transition:background .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🔨 Jimmy's workshop</h1>
+  <p>Hide anything on the wish list page. The family stops seeing it within about 15 seconds. Nothing is deleted, so you can unhide it any time.</p>
+  <button id="editBtn" class="edit" type="button" hidden>✏️ Edit the list (add, edit, delete, undo claims)</button>
+</div></header>
+
+<div class="wrap">
+  <div id="gate" class="gate" hidden>
+    <h2 id="gateH">This page needs your secret link</h2>
+    <p id="gateP">Open the workshop with the full link, the one with the long code after the #.</p>
+    <button id="retry" type="button" hidden>Try again</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Find an item…" aria-label="Find an item" autocomplete="off">
+      <div class="seg" role="group" aria-label="Which items to show">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="hidden" aria-pressed="false">Hidden (<span id="nHid">0</span>)</button>
+      </div>
+    </div>
+    <div id="sections"></div>
+    <p id="none" class="empty" hidden>Nothing matches.</p>
+  </div>
+  <p id="loading" class="empty">🧝 Loading everything…</p>
+  <footer>
+    <a href="/">Open the wish list</a><br>
+    Keep this link to yourself. Anyone who has it can hide things.
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden><span id="toastT"></span><button id="toastB" type="button" hidden>Undo</button></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY=(/^#(?:k=)?([A-Za-z0-9_-]{16,200})/.exec(location.hash)||[])[1]||"";
+const SECTIONS=[
+  {kind:"gift",title:"Wish list",sub:"The gifts on the main list."},
+  {kind:"idea",title:"Snow globe ideas",sub:"What a shake of the snow globe can show."},
+  {kind:"stuffer",title:"Stocking stuffers",sub:"The ones that pop out of the stocking."},
+  {kind:"addon",title:"Add-ons",sub:"The 3 extras offered right after someone claims a gift."}
+];
+const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function linkKey(u){try{const x=new URL(/^https?:\/\//i.test(u||"")?u:"https://"+u);return (x.hostname.replace(/^www\./,"")+x.pathname.replace(/\/+$/,"")).toLowerCase()}catch(e){return ""}}
+const isCard=n=>/gift ?card|gift certificate/i.test(n||"");
+const money=p=>p==null?"":"$"+(p%1?p.toFixed(2):p.toLocaleString("en-US"));
+/* pictures only from https or this site; anything else (javascript:, odd schemes) shows no picture */
+const abs=u=>{u=String(u||""); if(/^https:\/\/[^\s"'()\\]+$/.test(u)) return u; if(/^\/?[\w\/.-]+$/.test(u)&&!/\.\./.test(u)) return u[0]==="/"?u:"/"+u; return ""};
+
+let items=[], rows=new Map(), mode="all";
+
+async function call(method,url,body){
+  const h={"X-Admin-Key":KEY}; if(body) h["Content-Type"]="application/json";
+  const r=await fetch(url,{method,headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  let j=null; try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.error)||("HTTP "+r.status)); e.status=r.status; e.code=j&&j.code; throw e}
+  return j;
+}
+const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok) throw new Error("HTTP "+r.status); return r.json()});
+
+function gate(head,text,canRetry){
+  $("loading").hidden=true; $("app").hidden=true;
+  $("gateH").textContent=head; $("gateP").textContent=text; $("retry").hidden=!canRetry; $("gate").hidden=false;
+}
+
+async function load(){
+  if(!KEY){gate("This page needs your secret link","Open the workshop with the full link, the one with the long code after the #.",false);return}
+  $("gate").hidden=true; $("loading").hidden=false;
+  let g,ideas,stuff,bund;
+  try{
+    [g,ideas,stuff,bund]=await Promise.all([call("GET","/api/gifts?all=1"),getJSON("/ideas.json"),getJSON("/stuffers.json"),getJSON("/bundles.json")]);
+  }catch(e){
+    if(e.status===403) gate("That link isn't right","The code after the # doesn't match. Use the exact workshop link.",false);
+    else gate("Couldn't load the list",e.message+". Check the connection and try again.",true);
+    return;
+  }
+  const hx=new Set(g.hiddenExtras||[]);
+  const names=new Set(), links=new Set();
+  (g.gifts||[]).forEach(x=>{names.add(norm(x.name)); const k=linkKey(x.link); if(k) links.add(k)});
+  const onList=(n,u)=>names.has(norm(n))||(!!u&&links.has(linkKey(u)));
+  items=[];
+  (g.gifts||[]).forEach(x=>items.push({kind:"gift",key:x.id,id:x.id,name:x.name,price:isCard(x.name)?null:x.price,card:isCard(x.name),img:abs(x.photo),taken:x.status==="purchased",hidden:!!x.hidden}));
+  (ideas.ideas||[]).forEach(i=>items.push({kind:"idea",key:"idea:"+i.id,name:i.name,price:i.price,img:abs(i.img),onList:onList(i.name,i.url),hidden:hx.has("idea:"+i.id)}));
+  (stuff.items||[]).forEach(s=>items.push({kind:"stuffer",key:"stuffer:"+s.id,name:s.name,price:s.price,img:abs(s.img),onList:onList(s.name,s.url),hidden:hx.has("stuffer:"+s.id)}));
+  Object.entries(bund.items||{}).forEach(([k,b])=>items.push({kind:"addon",key:"addon:"+k,name:b.name,price:b.price,img:abs(b.img),onList:onList(b.name,b.url),hidden:hx.has("addon:"+k)}));
+  build(); $("loading").hidden=true; $("app").hidden=false; $("editBtn").hidden=false;
+}
+/* edit mode on the wish list page: the key goes to this tab's sessionStorage only, so it's gone when the tab closes */
+$("editBtn").onclick=()=>{
+  try{sessionStorage.setItem("giftOwnerKey",KEY); localStorage.setItem("giftOwner","1")}catch(e){}
+  location.href="/#edit";
+};
+
+function build(){
+  const box=$("sections"); box.innerHTML=""; rows.clear();
+  for(const sec of SECTIONS){
+    const s=document.createElement("section"); s.dataset.kind=sec.kind;
+    const h=document.createElement("h2"); h.id="h-"+sec.kind; h.append(sec.title+" "); const sm=document.createElement("small"); h.appendChild(sm);
+    const p=document.createElement("p"); p.className="sub"; p.textContent=sec.sub;
+    const ul=document.createElement("ul"); ul.setAttribute("aria-labelledby",h.id);
+    items.filter(it=>it.kind===sec.kind).forEach(it=>ul.appendChild(row(it)));
+    s.append(h,p,ul); box.appendChild(s);
+  }
+  paintAll();
+}
+
+function row(it){
+  const li=document.createElement("li"); li.className="row";
+  const pic=document.createElement("div"); pic.className="pic"; if(it.img) pic.style.backgroundImage="url(\""+it.img.replace(/"/g,"%22")+"\")";
+  const info=document.createElement("div"); info.className="info";
+  const nm=document.createElement("div"); nm.className="nm"; nm.textContent=it.name;
+  const meta=document.createElement("div"); meta.className="meta";
+  info.append(nm,meta);
+  const b=document.createElement("button"); b.type="button"; b.className="tbtn"; b.onclick=()=>toggle(it);
+  li.append(pic,info,b);
+  rows.set(it.key,{li,meta,b});
+  return li;
+}
+
+function paint(it){
+  const r=rows.get(it.key); if(!r) return;
+  r.li.classList.toggle("off",it.hidden);
+  r.meta.innerHTML="";
+  const add=(t,c)=>{const e=document.createElement("span"); if(c) e.className=c; e.textContent=t; r.meta.appendChild(e)};
+  if(it.hidden) add("HIDDEN","tag off");
+  add(it.card?"Any amount":money(it.price));
+  if(it.taken) add("✓ Taken","tag got");
+  if(it.onList) add("Already on the wish list","tag");
+  r.b.textContent=it.hidden?"Unhide":"Hide";
+  r.b.setAttribute("aria-label",(it.hidden?"Unhide ":"Hide ")+it.name);
+}
+
+function paintAll(){
+  items.forEach(paint);
+  filter();
+}
+
+function filter(){
+  const q=norm($("q").value); let any=false;
+  for(const sec of SECTIONS){
+    const list=items.filter(it=>it.kind===sec.kind);
+    let shown=0;
+    list.forEach(it=>{const show=(mode==="all"||it.hidden)&&(!q||norm(it.name).includes(q)); rows.get(it.key).li.hidden=!show; if(show) shown++});
+    const s=document.querySelector('section[data-kind="'+sec.kind+'"]');
+    s.hidden=!shown; any=any||shown>0;
+    const nh=list.filter(it=>it.hidden).length;
+    s.querySelector("h2 small").textContent=list.length+(nh?" · "+nh+" hidden":"");
+  }
+  $("none").hidden=any;
+  $("none").textContent=mode==="hidden"&&!q?"Nothing is hidden right now.":"Nothing matches.";
+  $("nHid").textContent=items.filter(it=>it.hidden).length;
+}
+
+/* one save at a time, so quick taps can't overwrite each other */
+let chain=Promise.resolve();
+function toggle(it){
+  if(it.busy) return;
+  const to=!it.hidden;
+  it.hidden=to; it.busy=true; paint(it); filter();
+  chain=chain.then(async()=>{
+    try{
+      if(it.kind==="gift") await call("PATCH","/api/gifts?id="+encodeURIComponent(it.id),{hidden:to});
+      else{
+        const r=await call("POST","/api/gifts?action=hide_extra",{key:it.key,hidden:to});
+        const hx=new Set(r.hiddenExtras||[]);
+        items.forEach(x=>{if(x.kind!=="gift"&&x.hidden!==hx.has(x.key)){x.hidden=hx.has(x.key); paint(x)}});
+        filter();
+      }
+      toast((to?"Hidden: ":"Back on the list: ")+it.name, to?()=>toggle(it):null);
+    }catch(e){
+      it.hidden=!to; paint(it); filter();
+      if(e.status===403) gate("That link isn't right","The code after the # doesn't match. Use the exact workshop link.",false);
+      else toast("Couldn't save that: "+e.message);
+    }finally{ it.busy=false; }
+  });
+}
+
+let toastT=0;
+function toast(msg,undo){
+  clearTimeout(toastT);
+  $("toastT").textContent=msg;
+  const b=$("toastB"); b.hidden=!undo; b.onclick=undo?()=>{$("toast").hidden=true; undo()}:null;
+  $("toast").hidden=false;
+  toastT=setTimeout(()=>{$("toast").hidden=true},undo?6000:4000);
+}
+
+$("q").addEventListener("input",filter);
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.v;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  filter();
+});
+$("retry").onclick=load;
+addEventListener("hashchange",()=>location.reload());
+load();
+</script>
+</body>
+</html>

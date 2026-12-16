@@ -17,6 +17,8 @@
   const money2 = n => "$" + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, "");
   function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
   function taken(it) { return typeof window.onListName === "function" ? window.onListName(it.name, it.url) : false; }
+  /* hidden by Jimmy from his workshop page */
+  function hid(it) { return !!(it && window.isHiddenExtra && window.isHiddenExtra("stuffer", it.id)); }
   function src(it) { return useWebp ? it.img : it.png; }
   function loadImg(url) {
     if (imgCache.has(url)) return imgCache.get(url);
@@ -377,7 +379,7 @@ void main(){
   }
 
   /* ---------- items ---------- */
-  function pickable() { return order.map(i => ITEMS[i]).filter(it => !taken(it)); }
+  function pickable() { return order.map(i => ITEMS[i]).filter(it => !taken(it) && !hid(it)); }
   function applyPending() {
     if (!pending) return;
     const { it, img } = pending; pending = null;
@@ -473,6 +475,7 @@ void main(){
   function renderAll() {
     sgrid.innerHTML = "";
     ITEMS.forEach(it => {
+      if (hid(it)) return;
       const t = taken(it);
       const c = document.createElement("div"); c.className = "scard" + (t ? " got" : "");
       const fig = document.createElement("div"); fig.className = "simg";
@@ -517,7 +520,7 @@ void main(){
   /* ---------- start ---------- */
   window.stockingRefresh = () => {
     if (!ITEMS.length) return;
-    if (cur && taken(cur) && !target) go(1, !visible);
+    if (cur && (taken(cur) || hid(cur)) && !target) go(1, !visible);
     const n = pickable().length;
     allB.textContent = "See all " + n + " ›";
     if (window.setStuffCount) window.setStuffCount(n);

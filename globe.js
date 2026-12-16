@@ -13,6 +13,9 @@
     return { n, l };
   }
   function onList(name, url, k) { k = k || listKeys(); return k.n.has(norm(name)) || (!!url && k.l.has(linkKey(url))); }
+  /* things Jimmy hid from his workshop page */
+  const hidIdea = id => !!(window.isHiddenExtra && window.isHiddenExtra("idea", id));
+  const hidAddon = key => !!(window.isHiddenExtra && window.isHiddenExtra("addon", key));
   const priceTxt = p => p == null ? "" : (p < 10 && p % 1 ? "$" + p.toFixed(2) : money(p));
 
   const imgCache = new Map();
@@ -65,12 +68,12 @@
     for (let n = 0; n < order.length * 2; n++) {
       if (pos >= order.length) { shuffle(order); pos = 0; }
       const it = ideaById.get(order[pos++]);
-      if (!it || it.id === skipId || onList(it.name, it.url, k)) continue;
+      if (!it || it.id === skipId || hidIdea(it.id) || onList(it.name, it.url, k)) continue;
       return it;
     }
     return null;
   }
-  function countLeft() { const k = listKeys(); return IDEAS.filter(i => !onList(i.name, i.url, k)).length; }
+  function countLeft() { const k = listKeys(); return IDEAS.filter(i => !hidIdea(i.id) && !onList(i.name, i.url, k)).length; }
 
   /* ---------- the gift tag texture (front = idea, back = "To: Jimmy") ---------- */
   const TW = 480, TH = 640;
@@ -773,7 +776,16 @@ void main(){
 
   /* ---------- I'll get this (family) / add to wish list (Jimmy) ---------- */
   const CATMAP = { car: "Cars & F1", s: "Food & Drink", cook: "Food & Drink", aero: "Tech & Tools", watch: "Watches & Style", fit: "Fitness & Outdoors", space: "Tech & Tools", tech: "Tech & Tools", lake: "Fitness & Outdoors" };
-  window.globeRefreshCaption = () => { if (cur) showCaption(cur); };
+  window.globeRefreshCaption = () => {
+    if (nxt && hidIdea(nxt.id)) nxt = null;
+    if (cur && hidIdea(cur.id)) { /* Jimmy just hid the one on the tag: quietly swap it */
+      nxt = pickNext(cur.id);
+      if (nxt) swapIdea().then(() => { if (gl) settle(); });
+      else { cur = null; drawFront(null, null); if (gl) { uploadTag(false); settle(); } showCaption(null); }
+      return;
+    }
+    if (cur) showCaption(cur);
+  };
   viewA.addEventListener("click", () => { const idea = cur; if (idea && window.noteBuy) window.noteBuy({ kind: "new", item: { name: idea.name, price: idea.price, link: idea.url, notes: idea.note || "", category: CATMAP[idea.cat] || "", img: idea.img } }); });
   /* one friendly shake the first time the globe comes into view, unless someone is already using it */
   let autoShaken = false, touched = false;
@@ -868,14 +880,14 @@ void main(){
     const keys = listKeys(), gid = (g.id || "").replace(/-/g, ""), gn = norm(g.name);
     const ok = it => it && !onList(it.name, it.url, keys) && norm(it.name) !== gn;
     const out = [];
-    const push = (key, it) => { if (ok(it) && !out.some(o => o.key === key) && out.length < 3) out.push(Object.assign({ key }, it)); };
+    const push = (key, it) => { if (ok(it) && !hidAddon(key) && !out.some(o => o.key === key) && out.length < 3) out.push(Object.assign({ key }, it)); };
     let entry = BUNDLES.forGifts.find(f => f.ids.some(i => i.replace(/-/g, "") === gid));
     if (!entry) entry = BUNDLES.forGifts.find(f => f.match.some(m => gn.includes(norm(m))));
     if (entry) entry.items.forEach(k => push(k, BUNDLES.items[k]));
     if (out.length < 3) {
       const c = catOf(g);
       if (c.pool) Object.entries(BUNDLES.items).forEach(([k, it]) => { if ((it.pools || []).includes(c.pool)) push(k, it); });
-      if (c.cat) IDEAS.filter(i => i.acc && i.cat === c.cat && i.id !== c.self).sort((a, b) => a.price - b.price)
+      if (c.cat) IDEAS.filter(i => i.acc && i.cat === c.cat && i.id !== c.self && !hidIdea(i.id)).sort((a, b) => a.price - b.price)
         .forEach(i => push("i" + i.id, { name: i.name, price: i.price, url: i.url, img: i.img, note: i.note }));
     }
     if (out.length < 3) ["c53", "c85", "tonys-holiday", "airtag", "c104"].forEach(k => push(k, BUNDLES.items[k]));
@@ -894,10 +906,10 @@ void main(){
     b.onclick = async () => {
       bErr.textContent = "";
       const me = bMe.value.trim(); if (me) lsSet("giftMe", me);
+      if (window.claimsOff) { bErr.textContent = "🔒 " + window.AREA_MSG; return; }
       b.disabled = true; b.textContent = "Adding...";
       try {
-        const photo = await imgData(it.img).catch(() => "");
-        const r = await api("POST", null, { name: it.name, price: it.price, link: it.url, notes: "Goes with: " + g.name, forWho: "Jimmy", status: "purchased", boughtBy: me, category: g.category || "", photo });
+        const r = await api("POST", null, { name: it.name, price: it.price, link: it.url, notes: "Goes with: " + g.name, forWho: "Jimmy", status: "purchased", boughtBy: me, category: g.category || "" });
         const nid = r && r.gift && r.gift.id;
         if (nid) addMine(nid, r.created !== false, { name: it.name, item: { name: it.name, price: it.price, link: it.url, notes: "Goes with: " + g.name, category: g.category || "", img: it.img } });
         b.textContent = "Thank you! ✓"; c.classList.add("got"); burst(b);
@@ -910,7 +922,7 @@ void main(){
         refresh();
       } catch (e) {
         if (e.code === "already_taken") { b.textContent = "Taken ✓"; c.classList.add("got"); bErr.textContent = e.message; refresh(); return; }
-        b.disabled = false; b.textContent = "🎁 I'll get this too"; bErr.textContent = "Couldn't add it: " + e.message;
+        b.disabled = false; b.textContent = "🎁 I'll get this too"; bErr.textContent = ["bad_input", "out_of_area", "too_many", "forbidden"].includes(e.code) ? e.message : "Couldn't add it: " + e.message;
       }
     };
     c.append(im, h, pr, nt, a, b);

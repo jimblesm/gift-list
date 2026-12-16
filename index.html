@@ -94,7 +94,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* layout: phone order puts the list first; desktop puts the skyscraper in a sticky side column */
 .cols{display:flex;flex-direction:column;gap:.9rem}
 .stack{display:contents}
-#giftsBox{order:1}#sbox{order:2}#gbox{order:3}#treeBox{order:4}#statsBox{order:5}#addBtn{order:6}
+#gbox{order:1}#giftsBox{order:2}#sbox{order:3}#treeBox{order:4}#statsBox{order:5}#addBtn{order:6}
 @media (min-width:58em){
   .cols{display:grid;grid-template-columns:17.5rem minmax(0,1fr);align-items:stretch}
   .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
@@ -180,7 +180,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card.taken{background:#f3f3f3}
 .card.taken .ph img{filter:grayscale(.85);opacity:.7}
 .card.taken .ph::after{display:none}
-.takenmsg{margin:0;padding:.45em .6em;background:#dff5e3;border:2px dashed var(--green);color:#0a4f22;font-weight:700}
+.takenmsg{margin:0;padding:.45em .6em;background:#dff5e3;border:2px dashed var(--green);color:#0a4f22;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem}
+.takenmsg .linkbtn{min-height:2.5rem;padding:.15em .1em;color:#0a4f22;font-weight:700;font-size:.9375rem}
 .tools{display:flex;flex-wrap:wrap;gap:0 .7rem}
 .takenwrap{margin-top:1.1rem}
 .takenwrap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.45em .8em;border:3px outset #ddd;background:#ececec;font-weight:700}
@@ -450,6 +451,7 @@ body.owner .owneronly{display:revert}
             <div class="frow"><p class="showing" id="showing" aria-live="polite"></p><button class="linkbtn" id="clearF" type="button" hidden>Show everything</button></div>
           </div>
           <div id="notice"></div>
+          <p id="areaNote" class="msg" role="status" hidden>🔒 You can look around and use the Buy links, but claiming only works from Washington state. If you're in Washington, try Wi-Fi instead of cell data, or turn off a VPN.</p>
           <div class="grid" id="grid"></div>
           <div class="empty" id="empty" hidden>Loading...</div>
           <details class="takenwrap" id="takenBox" hidden>
@@ -467,7 +469,7 @@ body.owner .owneronly{display:revert}
     <p class="ring" aria-hidden="true">&laquo; prev &middot; ❄ North Pole Webring ❄ &middot; next &raquo;</p>
     <p class="best" aria-hidden="true">Best viewed in Netscape Navigator 4.0 at 800 x 600</p>
     <a class="midlink" href="/carol_of_the_bells.mid" download>🎹 Download carol_of_the_bells.mid (7 KB)</a>
-    <button class="linkbtn" id="ownerBtn" type="button">🔒 Jimmy's edit mode</button>
+    <button class="linkbtn" id="ownerBtn" type="button" hidden>🔒 Jimmy's edit mode</button>
   </footer>
 </div>
 
@@ -542,6 +544,9 @@ const $=id=>document.getElementById(id);
 const API="/api/gifts";
 const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 let gifts=new Map(), editing=null, photoData=undefined, loaded=false;
+/* snow globe ideas, stocking stuffers and add-ons Jimmy hid from his workshop page ("idea:10", "stuffer:x", "addon:c6") */
+let hiddenX=new Set();
+window.isHiddenExtra=(kind,id)=>hiddenX.has(kind+":"+id);
 const CATS=[["Cars & F1","🏎️"],["Watches & Style","⌚"],["Tech & Tools","🔧"],["Food & Drink","🍜"],["Fitness & Outdoors","🏋️"]];
 const CAT_ICON=Object.fromEntries(CATS);
 const PRICES=[["any","Any price"],["u25","Under $25"],["25-75","$25 to $75"],["75-200","$75 to $200"],["200","$200 and up"]];
@@ -549,17 +554,33 @@ const F={cat:"all",price:"any",sort:"hot"};
 try{Object.assign(F,JSON.parse(sessionStorage.getItem("giftF")||"{}"))}catch(e){}
 function saveF(){try{sessionStorage.setItem("giftF",JSON.stringify(F))}catch(e){}}
 
-async function api(method,id,body){
-  const r=await fetch(API+(id?"?id="+encodeURIComponent(id):""),{method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+/* Jimmy's key, only in this tab, put there by his workshop page's "Edit the list" button */
+function ownerKey(){try{return sessionStorage.getItem("giftOwnerKey")||""}catch(e){return ""}}
+async function api(method,id,body,qs){
+  const h={}; if(body||method!=="GET") h["Content-Type"]="application/json"; /* the server only takes JSON writes from this page */
+  const k=ownerKey(); if(k) h["X-Admin-Key"]=k;
+  try{const c=id&&Claims.get(id); if(c&&c.tok) h["X-Claim-Token"]=c.tok}catch(e){}
+  const r=await fetch(API+(id?"?id="+encodeURIComponent(id):"")+(qs?(id?"&":"?")+qs:""),{method,headers:h,body:body?JSON.stringify(body):undefined});
   let j=null; try{j=await r.json()}catch(e){}
   if(!r.ok){const e=new Error((j&&j.error)||("HTTP "+r.status)); e.code=j&&j.code; e.status=r.status; throw e}
+  /* a claim comes back with a token; keeping it is what lets this device (and only it) undo the claim */
+  try{if(j&&j.claimToken&&j.gift&&j.gift.id) Claims.add(j.gift.id,{tok:j.claimToken})}catch(e){}
   return j;
 }
+function ssGet(k){try{return sessionStorage.getItem(k)||""}catch(e){return ""}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 async function refresh(){
   try{
-    const j=await api("GET");
+    const first=!ssGet("giftHitN"); /* the first load in this tab counts as one visit */
+    const j=await api("GET",null,undefined,first?"hit=1":"");
+    if(first&&typeof j.hits==="number"){ssSet("giftHitN",String(j.hits)); showHits(j.hits)}
     const m=new Map(); (j.gifts||[]).forEach(g=>m.set(g.id,g));
-    gifts=m; loaded=true; notice(""); render();
+    hiddenX=new Set(j.hiddenExtras||[]);
+    window.claimsOff=j.canChange===false; $("areaNote").hidden=!window.claimsOff;
+    gifts=m; loaded=true;
+    /* a claim that was cleared somewhere else (Jimmy's edit mode) stops being this device's; a minute's grace for claims still saving */
+    try{const now=Date.now(); mine().forEach(id=>{const g=m.get(id), c=Claims.get(id); if(g&&g.status!=="purchased"&&c&&now-(c.at||0)>60000) dropMine(id)})}catch(e){}
+    notice(""); render();
   }catch(e){ if(!loaded){ notice("Couldn't load the list: "+e.message+". Try reloading the page."); $("grid").querySelectorAll(".skel").forEach(x=>x.remove()); } }
 }
 const money=n=>"$"+Math.round(n).toLocaleString("en-US");
@@ -576,7 +597,7 @@ const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 function linkKey(u){try{const x=new URL(safeUrl(u));return (x.hostname.replace(/^www\./,"")+x.pathname.replace(/\/+$/,"")).toLowerCase()}catch(e){return ""}}
 window.onListName=(name,url)=>{const n=norm(name),k=linkKey(url);for(const g of gifts.values()){if(norm(g.name)===n||(k&&linkKey(g.link)===k))return true}return false};
 const isCard=g=>/gift ?card|gift certificate/i.test((g&&g.name)||"");
-function isOwner(){return lsGet("giftOwner")==="1"||/(^|[#&])edit\b/.test(location.hash)}
+function isOwner(){return !!ownerKey()&&(lsGet("giftOwner")==="1"||/(^|[#&])edit\b/.test(location.hash))}
 window.isOwner=isOwner;
 /* ---------- what this phone or computer claimed ----------
    Saved in the browser's own database (IndexedDB) with a copy in localStorage, so it survives
@@ -710,12 +731,14 @@ function daysLeft(){return Math.max(0,Math.floor((xmasAt()-new Date())/864e5))}
 })();
 // back-to-top button once you're a couple of screens down
 (function(){const t=$("totop");let on=false;addEventListener("scroll",()=>{const v=scrollY>innerHeight*1.6;if(v!==on){on=v;t.hidden=!v}},{passive:true});t.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm?"auto":"smooth"});setTimeout(()=>{const h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},calm?0:500)}})();
-// visitor counter (it's 1998, every page needs one)
-(function(){
-  let n=parseInt(lsGet("giftVisits")||"0",10)+1; lsSet("giftVisits",String(n));
-  const v=String(1224+n).padStart(7,"0"), o=$("hits"); o.setAttribute("aria-label","visitor number "+(1224+n));
+// visitor counter (it's 1998, every page needs one). A real one: the server counts each visit in Notion.
+function showHits(n){
+  const o=$("hits"); o.textContent="";
+  const known=Number.isFinite(n)&&n>0, v=known?String(n).padStart(7,"0"):"-------";
+  o.setAttribute("aria-label",known?"visitor number "+n.toLocaleString("en-US"):"visitor counter loading");
   for(const ch of v){const b=document.createElement("b");b.textContent=ch;o.appendChild(b)}
-})();
+}
+showHits(parseInt(ssGet("giftHitN"),10));
 // candy-stripe placeholders while the list loads
 (function(){const g=$("grid");for(let i=0;i<4;i++){const c=el("div","card skel");c.setAttribute("aria-hidden","true");c.innerHTML='<div class="ph"></div><div class="cinfo"><div class="sk w80"></div><div class="sk w40"></div></div><div class="acts"></div>';g.appendChild(c)}})();
 /* ---------- carol_of_the_bells.mid ----------
@@ -787,6 +810,17 @@ function buyLink(u,name,id){
   a.setAttribute("aria-label","Buy "+name+" at "+host(u)+" (opens the store)");
   return a;
 }
+/* who's getting it stays a secret (no peeking, Jimmy) until someone taps "Show name" */
+const shownNames=new Set();
+function takenLine(id,who){
+  const p=el("p","takenmsg"), t=el("span",null,"✓ Someone is getting this"); p.appendChild(t);
+  if(!who) return p;
+  const b=el("button","linkbtn","Show name"); b.type="button"; b.setAttribute("aria-pressed","false");
+  const set=open=>{ t.textContent=open?("✓ "+who+" is getting this"):"✓ Someone is getting this"; b.textContent=open?"Hide name":"Show name"; b.setAttribute("aria-pressed",String(open)); open?shownNames.add(id):shownNames.delete(id); };
+  b.onclick=()=>set(!shownNames.has(id));
+  p.appendChild(b); set(shownNames.has(id));
+  return p;
+}
 function unclaimBtn(id,name){
   const b=el("button","btn unbtn","↩ Unclaim"); b.type="button"; b.setAttribute("aria-label","Unclaim "+name+" (put it back on the list)");
   b.onclick=()=>{b.disabled=true;b.textContent="Unclaiming...";undo(id).finally(()=>{b.disabled=false;b.textContent="↩ Unclaim"})};
@@ -812,7 +846,7 @@ function card(id,g){
   if(g.notes) b.appendChild(el("p","notes",g.notes));
   const acts=el("div","acts");
   if(taken){
-    acts.appendChild(el("p","takenmsg",mineIt?"✓ You're getting this":(g.boughtBy?("✓ "+g.boughtBy+" is getting this"):"✓ Someone is getting this")));
+    acts.appendChild(mineIt?el("p","takenmsg","✓ You're getting this"):takenLine(id,g.boughtBy));
     if(mineIt){
       if(u) acts.appendChild(buyLink(u,g.name));
       acts.appendChild(unclaimBtn(id,g.name));
@@ -936,7 +970,15 @@ function render(){
 
 /* ---------- I'll get this ---------- */
 let claimCtx=null, lastFocus=null;
+const AREA_MSG="Claiming only works from Washington state. If you're in Washington, try Wi-Fi instead of cell data, or turn off a VPN.";
+window.AREA_MSG=AREA_MSG;
+function areaToast(){ /* one at a time, however many buttons get tapped */
+  document.querySelectorAll("#toasts .toast.area").forEach(t=>t.remove());
+  toast("🔒 "+AREA_MSG,{alert:true,timeout:10000});
+  const last=$("toasts").lastElementChild; if(last) last.classList.add("area");
+}
 function openClaim(ctx){
+  if(window.claimsOff){areaToast();return Promise.resolve(false)}
   return new Promise(res=>{
     if(claimCtx) claimCtx.res(false);
     claimCtx=Object.assign({res},ctx); lastFocus=document.activeElement;
@@ -980,8 +1022,8 @@ $("cYes").onclick=async()=>{
     }else{
       const it=c.item;
       if(window.onListName(it.name,it.link)){$("cErr").textContent="Someone just took this one! Pick another?";yes.textContent="Yes, mark it taken";return}
-      const photo=await imgToJpeg(it.img).catch(()=>"");
-      const r=await api("POST",null,{name:it.name,price:it.price,link:it.link,notes:it.notes||"",forWho:"Jimmy",status:"purchased",boughtBy:me,category:it.category||"",photo});
+      /* no photo: the server uses the site's own picture for ideas it knows */
+      const r=await api("POST",null,{name:it.name,price:it.price,link:it.link,notes:it.notes||"",forWho:"Jimmy",status:"purchased",boughtBy:me,category:it.category||""});
       const nid=r&&r.gift&&r.gift.id;
       if(nid){addMine(nid,r.created!==false,{name:it.name,item:{name:it.name,price:it.price,link:it.link,notes:it.notes||"",category:it.category||"",img:/^data:/.test(it.img||"")?"":it.img}}); gifts.set(nid,r.gift)}
       render(); closeClaim(true); thanks(it.name,safeUrl(it.link),me,nid); refresh();
@@ -990,7 +1032,7 @@ $("cYes").onclick=async()=>{
     if(c.mode==="existing"&&Claims.has(c.id)) dropMine(c.id); /* undo the early "you're getting this" */
     refresh();
     if(e.code==="already_taken"){$("cErr").textContent="Someone just took this one! Pick another?"; yes.textContent="Yes, mark it taken"; return}
-    $("cErr").textContent="Couldn't save that: "+e.message+". Please try again."; yes.disabled=false; yes.textContent="Yes, mark it taken";
+    $("cErr").textContent=["bad_input","out_of_area","too_many","forbidden"].includes(e.code)?e.message:"Couldn't save that: "+e.message+". Please try again."; yes.disabled=false; yes.textContent="Yes, mark it taken";
   }
 };
 $("cNo").onclick=()=>closeClaim(false); $("cx").onclick=()=>closeClaim(false);
@@ -999,15 +1041,24 @@ $("cMe").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$
 async function undo(id){
   const g=gifts.get(id), rec=Claims.get(id);
   if(!g){dropMine(id);render();return true}
+  if(window.claimsOff&&!ownerKey()){areaToast();return false}
+  if(!(rec&&rec.tok)&&!ownerKey()){
+    toast("This claim was made before a site update, so it can't be undone from here. Ask Jimmy and he'll put it back on the list.",{alert:true,timeout:12000});
+    return false;
+  }
+  const wasNew=!!(rec&&rec.made);
   try{
-    const wasNew=!!(rec&&rec.made);
     if(wasNew){await api("DELETE",id); gifts.delete(id)}
     else{gifts.set(id,Object.assign({},g,{status:"idea",boughtBy:""})); render(); await api("PATCH",id,{status:"idea",boughtBy:""})}
     dropMine(id); render(); refresh();
     const again=wasNew?(rec.item?()=>window.claimNew(rec.item):null):()=>claimExisting(id);
     toast("↩ Unclaimed. "+g.name+" is back on the list for someone else.",{actions:again?[{label:"🎁 Claim it again",cls:"getbtn",fn:again}]:[]});
     return true;
-  }catch(e){toast("Couldn't unclaim that: "+e.message+". Please try again.",{alert:true});return false}
+  }catch(e){
+    gifts.set(id,g); render();
+    toast(e.status===403?e.message:"Couldn't unclaim that: "+e.message+". Please try again.",{alert:true});
+    return false;
+  }
 }
 window.unclaim=undo;
 
@@ -1019,6 +1070,7 @@ async function save(id,patch){
 }
 function applyOwner(){
   const o=isOwner(); $("addBtn").hidden=!o; document.body.classList.toggle("owner",o);
+  $("ownerBtn").hidden=!ownerKey();
   $("ownerBtn").textContent=o?"Done editing (back to the family view)":"🔒 Jimmy's edit mode";
 }
 $("ownerBtn").onclick=()=>{
