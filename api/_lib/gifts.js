@@ -19,6 +19,7 @@
 "use strict";
 
 const crypto = require("node:crypto");
+const redis = require("./redis");
 
 const NOTION = "https://api.notion.com/v1";
 const VERSION = "2025-09-03";
@@ -459,6 +460,13 @@ async function updateGift(id, patch = {}, { admin = false, token = "" } = {}) {
   }
   if ("hidden" in patch && typeof patch.hidden !== "boolean") fail("bad_input", "hidden must be true or false.");
   if ("boughtBy" in patch) patch = { ...patch, boughtBy: cleanName(patch.boughtBy) };
+  // Moving a row to "purchased" is read-check-write on Notion, which has no conditional write, so it runs under a short lock.
+  if (patch.status === "purchased") return withClaimLock(id, () => writeUpdate(id, patch, admin));
+  return writeUpdate(id, patch, admin);
+}
+
+/** Read the page, check it, write the change. For a claim this must run inside withClaimLock. */
+async function writeUpdate(id, patch, admin) {
   const page = await giftPage(id, { allowHidden: admin });
   if (patch.status === "purchased" && toGift(page).status === "purchased") fail("already_taken", TAKEN_MSG);
   const props = toProps(patch);
@@ -466,6 +474,25 @@ async function updateGift(id, patch = {}, { admin = false, token = "" } = {}) {
   if (patch.photo) props.Photo = await uploadPhoto(patch.photo);
   if (!Object.keys(props).length) return toGift(page);
   return toGift(await notion("/pages/" + id, "PATCH", { properties: props }));
+}
+
+/**
+ * Run fn with a Redis lock on this gift, so two people claiming it at the same moment can't both win.
+ * Lock held by someone else = they're mid-claim, so this one is already_taken. No Redis set up = no lock (as before).
+ * Redis set up but failing = "busy": never claim without the lock.
+ */
+async function withClaimLock(id, fn) {
+  if (!redis.configured()) return fn();
+  let started = false;
+  let r;
+  try {
+    r = await redis.withLock("lock:gift:" + bareId(id), 10000, () => ((started = true), fn()));
+  } catch (e) {
+    if (started) throw e; // fn's own error (already_taken, Notion trouble...) passes through
+    fail("busy", "The list is busy. Please try again in a moment.");
+  }
+  if (!r.locked) fail("already_taken", TAKEN_MSG);
+  return r.value;
 }
 
 /** Mark a gift as taken. */
