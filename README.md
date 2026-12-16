@@ -115,3 +115,63 @@ To ship changes: run `vercel --prod` in this folder.
 - Every 4 seconds the item plops down out of sight into the stocking and the next one pops out.
   It pauses while someone hovers, taps, or uses the arrows, and stays still for reduced-motion users.
 - To change the lineup, edit `stuffers.json` (name, price, link, category, note, image size).
+
+## WhatsApp bot
+
+Family can also use the list from WhatsApp: browse, claim, unclaim their own claim and get the buy link, all by
+tapping buttons. It only ever answers messages (it never messages anyone first) and has no AI in it.
+
+- `api/whatsapp.js`: the webhook Meta calls. `api/_lib/bot.js`: the conversation. `api/_lib/whatsapp.js`:
+  Meta's signature check and the message builders.
+- Who's who: the sender's WhatsApp number. Only numbers in `GIVERS` get the bot. Anyone else gets one
+  "This is a private family gift list." reply, ever. Jimmy is simply not in `GIVERS`.
+- Nobody is told who claimed what. You see your own claims; gifts other people took just aren't offered.
+- Claims made in WhatsApp show on the page like any other (the giver's name from `GIVERS` is the buyer name).
+  Only the number that claimed a gift in WhatsApp can unclaim it there.
+- It needs Redis (Upstash): it remembers who claimed what, and skips messages Meta sends twice.
+
+### Setup
+
+1. **Redis.** In Vercel, add the Upstash Redis integration (Storage > Upstash), or set `UPSTASH_REDIS_REST_URL`
+   and `UPSTASH_REDIS_REST_TOKEN` yourself.
+2. **Meta app.** At https://developers.facebook.com/apps make a Business app and add the WhatsApp product.
+   Under WhatsApp > API Setup note the **Phone number ID** (not the phone number) and make an access token.
+   The temporary token lasts 24 hours; for real use make a System User token in Business Settings with
+   `whatsapp_business_messaging`. App Settings > Basic has the **App Secret**.
+3. **Env vars in Vercel** (Production), then `vercel --prod`:
+   ```
+   vercel env add WA_TOKEN            (the access token)
+   vercel env add WA_PHONE_NUMBER_ID  (the Phone number ID)
+   vercel env add WA_APP_SECRET       (the App Secret)
+   vercel env add WA_VERIFY_TOKEN     (any long random text you make up)
+   vercel env add GIVERS              {"15555550100":"Mom","15555550101":"Dad"}
+   ```
+   `GIVERS` is JSON: full number with country code (digits; spaces, + and dashes are ignored) to first name.
+   Names follow the page's name rules. `.env.example` lists every variable.
+4. **Webhook.** In the Meta app, WhatsApp > Configuration > Webhook: callback URL
+   `https://<your site>/api/whatsapp`, verify token = your `WA_VERIFY_TOKEN`. Verify and save, then subscribe
+   to the **messages** field.
+5. **Test numbers.** While the Meta account is unverified, it can only message numbers added under
+   API Setup > "To" (up to 5). Add each family member's number there.
+6. Message the bot's number "hi" from a number in `GIVERS`.
+
+### How it works
+
+- Any text gets the menu: **Browse gifts** · **My claims**.
+- Browse is a list of available gifts, best first, 9 at a time with **More gifts** at the bottom.
+- A gift shows its name, price and notes (with its photo when WhatsApp can fetch it, otherwise without),
+  and **Claim** · **Buy link** · **Back**.
+- Claim: "It's yours!" with **Buy link** · **Unclaim** · **Menu**. If someone beat you: "Someone just took this one."
+- Unclaim asks first ("Put … back on the list?").
+- Buy link sends a button that opens the store page.
+
+### Limits
+
+- WhatsApp lets a business reply freely only within 24 hours of the person's last message. The bot only replies,
+  so that's fine; it never sends reminders.
+- Button labels are cut to 20 letters, list titles to 24 and list descriptions to 72 (Meta's limits).
+- Notion photo links expire after about an hour. If WhatsApp can't fetch a photo, the bot sends the same card
+  without it.
+- Someone who has turned on a WhatsApp username may reach the bot without their phone number (Meta hides it unless
+  the two have chatted in the last 30 days). The bot can't tell who they are then and stays quiet.
+- Tests: `node --test test/whatsapp.test.js` (fake Notion, fake Redis, fake WhatsApp; no network).
